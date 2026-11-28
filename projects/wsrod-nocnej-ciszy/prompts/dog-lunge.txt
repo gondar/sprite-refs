@@ -1,0 +1,16 @@
+Create a transparent-background animated GIF of the black-and-white border collie dog from the reference pictures: shaggy black coat with a cream blaze, cream muzzle, chest and paws, big round friendly eyes, one ear flopped forward and the other up, a red bandana knotted at the side of his neck, a bushy tail with a cream tip.
+Draw it in exactly the same style as the reference pictures: a vintage Eastern European folk-storybook linocut print, bold irregular black ink outline, a thin cream paper rim around the whole silhouette and nothing outside it, flat fills of charcoal black, aged cream and vermilion red, short carved hatching lines in the shaggy fur. Flat colours, no gradients, no 3D.
+
+The two reference pictures are drawn on the same square canvas as the animation frames, at the exact size and position the dog must have in the first and the last frame: keep that size and that ground line.
+
+A playful lunge for a children's game, played once (not a loop), 8 frames — a friendly, surprised "hey!" jump, not angry, no teeth bared:
+frame 1: the dog sitting exactly as in the FIRST reference picture, same size, same place (on the right), facing left;
+frame 2: he crouches low, front paws pressed down, ears up, tail up;
+frame 3: he springs forward to the left, front paws lifting off the ground;
+frame 4: in the air half way, body stretched out long, front paws reaching forward to the left, ears flying back;
+frame 5: front paws land on the ground further left, hind paws still behind;
+frame 6: all four paws down, his back end settling down onto the ground, front legs straight, mouth opening;
+frames 7–8: sitting up and barking exactly as in the SECOND reference picture, same pose, same size, same place (on the left), mouth open in a "woof!".
+He travels only to the left, along the same ground line; he never shrinks or grows. The same dog, same size, same bandana in every frame. Exactly four legs, clearly separated.
+
+8 equal-size frames, the whole dog fully visible in every frame, never cut off. Clean transparent background only — no ground, no scene, no shadow, no letters, no text, no motion lines, no dust, no borders, no extra objects.

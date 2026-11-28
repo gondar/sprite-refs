@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "out": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/dog-lunge.c1.gif",
+  "latency_s": 20.7,
+  "bytes": 1282695,
+  "usage": {
+    "output_tokens_details": {
+      "image_tokens": 2700,
+      "text_tokens": 0
+    },
+    "total_tokens": 5342,
+    "input_tokens": 2642,
+    "output_tokens": 2700,
+    "input_tokens_details": {
+      "text_tokens": 594,
+      "image_tokens": 2048
+    }
+  },
+  "est_cost_usd": 0.10035
+}

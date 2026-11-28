@@ -1,0 +1,13 @@
+Create a transparent-background animated GIF of the red fox from the reference picture: slim and cheeky, narrow half-closed eyes and a sly smile, long pointed snout with a black nose, cream muzzle, cheeks and chest, black lower legs and paws, a big bushy red tail with a cream tip, a red knitted scarf wound round his neck with one long end flying out behind his head, and a small mustard-yellow ukulele with an olive-green neck.
+Draw it in exactly the same style as the reference picture: a vintage Eastern European folk-storybook linocut print, bold irregular black ink outline, a thin cream paper rim around the whole silhouette, flat fills of vermilion red, aged cream, charcoal black, mustard yellow and olive green, short carved hatching lines in the fur. Flat colours, no gradients, no glossy shading, no 3D.
+
+The fox SITS on an invisible seat (a tree stump that is not drawn) exactly as in the reference picture, facing right, and puts his ukulele down beside him. Played once, not a loop, 8 frames:
+frame 1: exactly the reference picture — sitting, the ukulele in his lap;
+frame 2: he lifts the ukulele off his lap with both paws;
+frame 3: he turns a little to his right and holds it out in front of him, lower;
+frame 4: he lays it down flat on the seat in front of his knees, lying on its back with the neck pointing to the right, its body level with his seat;
+frame 5: he lets go, the ukulele lies still;
+frames 6–8: he sits back up exactly as in frame 1 but with empty paws resting on his knees, a pleased little smile; the ukulele lies flat and still in the same place.
+The ukulele stays the same size the whole time, and once laid down it never moves again. His seat, hips, legs and tail stay in exactly the same place and size in every frame; he never stands up. Exactly two legs and two arms.
+
+8 equal-size frames, the whole fox and the whole ukulele fully visible in every frame. Clean transparent background only — no stump, no ground, no scene, no shadow, no text, no motion lines, no borders, no extra objects, no second character.

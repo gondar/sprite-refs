@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "out": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-fright.c1.gif",
+  "latency_s": 22.9,
+  "bytes": 1161855,
+  "usage": {
+    "total_tokens": 4312,
+    "input_tokens": 1612,
+    "output_tokens": 2700,
+    "input_tokens_details": {
+      "text_tokens": 588,
+      "image_tokens": 1024
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 2700
+    }
+  },
+  "est_cost_usd": 0.09213
+}
