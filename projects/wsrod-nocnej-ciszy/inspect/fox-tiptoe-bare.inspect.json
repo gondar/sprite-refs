@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-tiptoe-bare.gif",
+  "file": {
+    "bytes": 746034,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      7.28,
+      9.86,
+      9.18,
+      7.04,
+      8.01,
+      6.75,
+      7.69
+    ],
+    "median_step": 7.69,
+    "max_step": 9.86,
+    "seam_mad": 7.9,
+    "seam_ratio": 1.03,
+    "changed_px_fraction": [
+      0.085,
+      0.104,
+      0.099,
+      0.076,
+      0.085,
+      0.072,
+      0.083
+    ],
+    "border_drift_max": 1.85,
+    "inner_change_max": 13.6,
+    "moving_centroids": [
+      [
+        475.5,
+        515.6
+      ],
+      [
+        510.9,
+        547.9
+      ],
+      [
+        471.6,
+        588.1
+      ],
+      [
+        482.5,
+        596.8
+      ],
+      [
+        483.8,
+        605.2
+      ],
+      [
+        496.8,
+        619.9
+      ],
+      [
+        494.3,
+        636.3
+      ],
+      [
+        483.0,
+        591.8
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-tiptoe-bare.contact.png"
+}

@@ -49,6 +49,24 @@ CLIPS = {
     "dog-wake":    dict(static="dog", reg=("ends", "dog-sleep", "dog-sit"), anchor="static", ms=80, loop=False, outer_ink=6, ends="exact",
                         sequence=SEQ_WAKE),
     "fox-stand-sing": dict(static="fox", reg=("clip", "fox-stand", 0), anchor="feet", ms=150, loop=True, feet_on=True),
+    # 2026-11-28, round 3 (docs/wsrod-nocnej-ciszy/STAGING-R3.md): the fox without his ukulele (he leaves it on the
+    # stump), registered on the strip each one cross-fades with; the tiptoe's every cell put on the ground line (no
+    # floating frame, ground="each"); one-shots whose first/last cells are the neighbours' own pixels (ends_exact:
+    # [cell, sibling, static-px shift]); the dog's lunge travels (shift: static px per GIF frame, `air`: frames in the
+    # air keep their own height above the line, the rest are put on it).
+    "fox-stand-bare": dict(static="fox", reg=("clip", "fox-stand", 0), anchor="feet", ms=160, loop=True, feet_on=True),
+    "fox-tiptoe-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=110, loop=True, ground="each"),
+    "fox-stand-sing-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=150, loop=True, feet_on=True),
+    "fox-fright":  dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=100, loop=False, feet_on=True,
+                        ground="each", air={2: None, 3: None, 4: None}, inbetween=json.loads(os.environ.get("FRIGHT_IB", "[2]")),
+                        ends_exact=[(0, "fox-stand-bare", (0, 0)), (-1, "fox-stand-bare", (0, 0))]),
+    "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=150, loop=False, pre_exact=True, dissolve=[1, 3],
+                        ends_exact=[(0, "fox-sit", (0, 0))]),
+    "dog-lunge":   dict(static="dog", reg=("clip", "dog-sit", 0), anchor="static", ms=100, loop=False, ground="each",
+                        air={2: None, 3: None}, shift=json.loads(os.environ.get("LUNGE_SHIFT", "[[0,0],[141,0],[21,0],[-100.2,0],[-220.2,0],[-248.1,0],[-292.4,0],[-291.2,0]]")),
+                        ends_exact=[(0, "dog-sit", (0, 0)), (-1, "dog-bark", "last")]),
+    "gil-idle":    dict(static="gil", reg="iou", anchor="static", ms=140, loop=True, out=.1, main_only=True),
+    "gil-fly":     dict(static="gil", reg=("clip", "gil-idle", 0), anchor="static", ms=70, loop=True, out=.1, main_only=True),
     "hen-idle":    dict(static="hen", reg="iou", anchor="static", ms=160, loop=True, out=.25),
     "duck-idle":   dict(static="duck", reg="iou", anchor="static", ms=160, loop=True, out=.25),
     "rabbit-idle": dict(static="rabbit", reg="iou", anchor="static", ms=160, loop=True, out=.25),
@@ -290,6 +308,30 @@ def main(names):
             my_bottom = dy + s * (np.nonzero(mask_from(built[0]).any(1))[0].max() + .5)
             dy += sib_bottom - my_bottom; DY = [dy] * len(frames)
             how += ", feet put on %s's ground line (%+.1f static px)" % (reg[1], sib_bottom - my_bottom)
+        # round 3: per-frame shifts (the lunge's travel) and every cell on the ground line (ground="each")
+        if cfg.get("shift") or cfg.get("ground") == "each":
+            DX = list(DX); DY = list(DY)
+            for i, (sx_, sy_) in enumerate(cfg.get("shift") or []):
+                DX[i] += sx_; DY[i] += sy_
+            if cfg.get("ground") == "each":
+                sibn = reg[1]; sib = results[sibn]; f0m = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")))[..., 3] > 127
+                line = sib["cellOrigin"][1] + (np.nonzero(f0m.any(1))[0].max() + .5) / sib["outScale"]
+                air = cfg.get("air") or {}
+                bot = [DY[i] + S[i] * (np.nonzero(mask_from(b).any(1))[0].max() + .5) for i, b in enumerate(built)]
+                gif_bot = [float(np.nonzero(mask_from(f).any(1))[0].max() + .5) for f in frames]
+                for i in range(len(built)):
+                    if i in air or str(i) in air:   # in the air: as high above the line as the GIF drew it
+                        DY[i] += line - bot[i] - S[i] * (gif_bot[0] - gif_bot[i])
+                    else:
+                        DY[i] += line - bot[i]
+                how += ", every cell on %s's ground line (air: %s)" % (sibn, sorted(int(k) for k in air) or "none")
+        ENDS = []
+        if cfg.get("pre_exact"):   # an extra first cell: the neighbour's own frame, BEFORE the GIF's frame 0 (kept)
+            built = [built[0]] + built; frames = [frames[0]] + frames; S = [S[0]] + list(S); DX = [DX[0]] + list(DX); DY = [DY[0]] + list(DY)
+        for k, sibn, sh in cfg.get("ends_exact") or []:
+            k = k % len(built)
+            if sh == "last": sh = (DX[k] - DX[0], 0.0) if isinstance(DX, list) else (0.0, 0.0)
+            ENDS.append((k, sibn, sh))
         # place into static-cell space
         if dx is None:
             # pose not in the static art: put the feet on the static's feet anchor
@@ -317,6 +359,13 @@ def main(names):
                 cv = np.zeros((H, W, 4), np.uint8); ox, oy = int(sib["cellOrigin"][0]) + offx, int(sib["cellOrigin"][1]) + offy
                 cv[oy:oy + big.shape[0], ox:ox + big.shape[1]] = big
                 placed[k] = cv
+        for k, sibn, sh in ENDS:   # round 3: the end cells are the neighbours' own frames (+ a shift), placed by cellOrigin
+            sib = results[sibn]; so = sib["outScale"]
+            f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")).convert("RGBA"))
+            big = resize_rgba(f0, (round(f0.shape[1] / so), round(f0.shape[0] / so)))
+            cv = np.zeros((H, W, 4), np.uint8); ox, oy = int(round(sib["cellOrigin"][0] + sh[0])) + offx, int(round(sib["cellOrigin"][1] + sh[1])) + offy
+            cv[oy:oy + big.shape[0], ox:ox + big.shape[1]] = big
+            placed[k] = cv
         al = np.max([p[..., 3] for p in placed], 0) > 0
         ys, xs = np.nonzero(al)
         x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
@@ -340,6 +389,47 @@ def main(names):
                 cell[ys0:ys1, xs0:xs1] = f0[ys0 - py:ys1 - py, xs0 - px:xs1 - px]
                 assert (f0[..., 3] > 0).sum() == (cell[..., 3] > 0).sum(), "end cell cut off"
                 outs[k] = cell
+        if ENDS:   # keep the first end cell's origin on whole output px, then paste every end cell 1:1
+            pass
+        for k, sibn, sh in ENDS:
+            o = results[sibn]["cellOrigin"]; f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")).convert("RGBA"))
+            px, py = round((o[0] + sh[0] - (x0 - offx)) * OUT), round((o[1] + sh[1] - (y0 - offy)) * OUT)
+            cell = np.zeros((oh, ow, 4), np.uint8)
+            ys0, xs0 = max(0, py), max(0, px); ys1, xs1 = min(oh, py + f0.shape[0]), min(ow, px + f0.shape[1])
+            cell[ys0:ys1, xs0:xs1] = f0[ys0 - py:ys1 - py, xs0 - px:xs1 - px]
+            assert (f0[..., 3] > 0).sum() == (cell[..., 3] > 0).sum(), "end cell cut off"
+            outs[k] = cell
+        if cfg.get("main_only"):   # round 3: only the figure itself (the chirp's three little motion lines the GIF drew anyway)
+            for i, o in enumerate(outs):
+                solid = o[..., 3] > 100; lab, n = nd.label(solid)
+                if n > 1:
+                    sz = nd.sum(solid, lab, range(1, n + 1)); keep = nd.binary_dilation(lab == 1 + int(np.argmax(sz)), iterations=2)
+                    o = o.copy(); o[~keep] = 0; outs[i] = o
+        if cfg.get("dissolve"):   # round 3: before cell k, the half-way cross-fade of k−1 and k (premultiplied) — the
+            # page's own 0.1 s cross-fade baked into one cell, where the neighbour's pixels meet the GIF's redraw of the same pose
+            new_outs = []
+            for i, o in enumerate(outs):
+                if i in cfg["dissolve"] and i > 0:
+                    a_ = outs[i - 1].astype(float) / 255; b_ = o.astype(float) / 255
+                    pa = a_[..., :3] * a_[..., 3:]; pb = b_[..., :3] * b_[..., 3:]; al = (a_[..., 3:] + b_[..., 3:]) / 2
+                    rgb = np.where(al > 1e-4, (pa + pb) / 2 / np.maximum(al, 1e-4), 0)
+                    new_outs.append((np.concatenate([rgb, al], -1) * 255 + .5).astype(np.uint8))
+                new_outs.append(o)
+            outs = new_outs
+        if cfg.get("inbetween"):   # round 3: before cell k, a copy of k moved half way back to where k−1 stood (a fast
+            # action — the fox's jump, the dog's spring — gets its travel in two steps; the pose changes once)
+            def ctr(c):
+                ys_, xs_ = np.nonzero(c[..., 3] > 127); return xs_.mean(), ys_.max()
+            new_outs = []
+            for i, o in enumerate(outs):
+                if i in cfg["inbetween"] and i > 0:
+                    (ax_, ay_), (bx_, by_) = ctr(outs[i - 1]), ctr(o)
+                    hx, hy = int(round((ax_ - bx_) / 2)), int(round((ay_ - by_) / 2))
+                    m = np.zeros_like(o); hh, ww = o.shape[:2]
+                    m[max(0, hy):hh + min(0, hy), max(0, hx):ww + min(0, hx)] = o[max(0, -hy):hh - max(0, hy), max(0, -hx):ww - max(0, hx)]
+                    new_outs.append(m)
+                new_outs.append(o)
+            outs = new_outs
         if cfg.get("sequence"):   # the shipped cells, in order: (cell index, vertical scale about its own feet row)
             outs = [outs[i] if sy == 1 else squash(outs[i], sy) for i, sy in cfg["sequence"]]
         # anchors (static-cell px → output px)
@@ -384,7 +474,8 @@ def main(names):
         fa = {"mustard": float(np.mean([feature_area(f, "mustard") for f in frames]))}
         results[name] = dict(static=cfg["static"], scale=s, registration=how, offset=[DX, DY] if isinstance(dx, list) else [dx, dy], cellOrigin=[x0 - offx, y0 - offy],
                              staticCell=[sim.shape[1], sim.shape[0]], outScale=OUT, anchors=anchors, featureArea=fa,
-                             frameSize=[ow, oh], check=check)
+                             frameSize=[ow, oh], check=check,
+                             travelStatic=[float(DX[-1] - DX[0]), 0.0] if isinstance(DX, list) and cfg.get("shift") else None)
         print(name, "scale %.4f" % float(np.median(S)), how, "out", (ow, oh), "anchors", anchors)
         print("   ", json.dumps({k: check[k] for k in ("sizeDrift", "feetSpreadPx", "seam", "edgeFringe", "rim")}))
         json.dump(results, open(os.path.join(HERE, "process-results.json"), "w"), indent=1, default=float)

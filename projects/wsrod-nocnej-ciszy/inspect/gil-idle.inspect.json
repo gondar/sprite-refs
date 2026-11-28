@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/gil-idle.gif",
+  "file": {
+    "bytes": 1441672,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      19.77,
+      17.99,
+      12.06,
+      15.48,
+      3.86,
+      5.5,
+      4.7
+    ],
+    "median_step": 12.06,
+    "max_step": 19.77,
+    "seam_mad": 7.97,
+    "seam_ratio": 0.66,
+    "changed_px_fraction": [
+      0.173,
+      0.151,
+      0.126,
+      0.134,
+      0.038,
+      0.051,
+      0.047
+    ],
+    "border_drift_max": 1.26,
+    "inner_change_max": 25.2,
+    "moving_centroids": [
+      [
+        547.9,
+        541.8
+      ],
+      [
+        429.6,
+        457.9
+      ],
+      [
+        456.6,
+        442.5
+      ],
+      [
+        488.5,
+        413.7
+      ],
+      [
+        432.7,
+        444.7
+      ],
+      [
+        461.9,
+        443.3
+      ],
+      [
+        472.4,
+        434.6
+      ],
+      [
+        463.6,
+        495.4
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/gil-idle.contact.png"
+}

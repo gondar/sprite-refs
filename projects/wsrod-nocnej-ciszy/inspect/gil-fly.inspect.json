@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/gil-fly.gif",
+  "file": {
+    "bytes": 1157034,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      11.81,
+      10.17,
+      13.69,
+      10.49,
+      14.19,
+      13.96,
+      8.69
+    ],
+    "median_step": 11.81,
+    "max_step": 14.19,
+    "seam_mad": 7.39,
+    "seam_ratio": 0.63,
+    "changed_px_fraction": [
+      0.107,
+      0.101,
+      0.145,
+      0.097,
+      0.131,
+      0.154,
+      0.083
+    ],
+    "border_drift_max": 0.93,
+    "inner_change_max": 26.9,
+    "moving_centroids": [
+      [
+        640.6,
+        333.2
+      ],
+      [
+        657.7,
+        375.8
+      ],
+      [
+        638.6,
+        418.3
+      ],
+      [
+        661.2,
+        475.7
+      ],
+      [
+        643.4,
+        509.1
+      ],
+      [
+        681.8,
+        434.5
+      ],
+      [
+        654.7,
+        363.8
+      ],
+      [
+        646.8,
+        335.2
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/gil-fly.contact.png"
+}

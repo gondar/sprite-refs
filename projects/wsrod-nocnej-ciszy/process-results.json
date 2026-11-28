@@ -1071,5 +1071,847 @@
     "rebuiltAtGifPx": 8.89
    }
   }
+ },
+ "fox-stand-bare": {
+  "static": "fox",
+  "scale": 0.9250000000000002,
+  "registration": "iou 0.792 on fox-stand frame 0 (gif frame 0), feet put on fox-stand's ground line (+25.7 static px)",
+  "offset": [
+   -261.9779250310713,
+   87.46249999999986
+  ],
+  "cellOrigin": [
+   -210.0,
+   75.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "feet": [
+    222.0,
+    451.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 512.375
+  },
+  "frameSize": [
+   358,
+   456
+  ],
+  "check": {
+   "heightPx": [
+    443,
+    443,
+    443,
+    443,
+    443,
+    443,
+    443,
+    443
+   ],
+   "widthPx": [
+    343,
+    338,
+    326,
+    312,
+    313,
+    324,
+    339,
+    340
+   ],
+   "areaPx": [
+    78248,
+    78007,
+    76945,
+    77676,
+    77784,
+    77210,
+    78318,
+    78178
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 0.0,
+    "areaSpreadPct": 1.76
+   },
+   "feetSpreadPx": 0,
+   "seam": {
+    "medianStep": 14.689,
+    "seamStep": 12.951,
+    "ratio": 0.882
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0003,
+    "creamShareMin": 0.879,
+    "darkShareMax": 0.006
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 0.0,
+    "rebuiltAtGifPx": 9.17
+   }
+  },
+  "travelStatic": null
+ },
+ "fox-tiptoe-bare": {
+  "static": "fox",
+  "scale": 1.0249999999999997,
+  "registration": "iou 0.805 on fox-stand-bare frame 0 (gif frame 0), every cell on fox-stand-bare's ground line (air: none)",
+  "offset": [
+   -322.78018780144464,
+   17.764710807711026
+  ],
+  "cellOrigin": [
+   -216.0,
+   37.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "feet": [
+    225.0,
+    470.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 333.625
+  },
+  "frameSize": [
+   367,
+   476
+  ],
+  "check": {
+   "heightPx": [
+    462,
+    459,
+    459,
+    462,
+    460,
+    462,
+    456,
+    460
+   ],
+   "widthPx": [
+    347,
+    345,
+    351,
+    347,
+    348,
+    344,
+    345,
+    345
+   ],
+   "areaPx": [
+    70389,
+    65102,
+    69164,
+    68246,
+    68594,
+    65013,
+    68095,
+    70041
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 1.3,
+    "areaSpreadPct": 7.86
+   },
+   "feetSpreadPx": 1,
+   "seam": {
+    "medianStep": 22.951,
+    "seamStep": 21.31,
+    "ratio": 0.929
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0005,
+    "creamShareMin": 0.831,
+    "darkShareMax": 0.006
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 0.0,
+    "rebuiltAtGifPx": 8.28
+   }
+  },
+  "travelStatic": null,
+  "steps": [
+   11.5,
+   27.5,
+   41.0,
+   0.0,
+   61.5,
+   53.0,
+   0.0,
+   73.0
+  ],
+  "contacts": [
+   [
+    208.5
+   ],
+   [
+    197.0
+   ],
+   [
+    169.5
+   ],
+   [
+    128.5,
+    269.0
+   ],
+   [
+    186.5,
+    269.0
+   ],
+   [
+    207.5
+   ],
+   [
+    154.5
+   ],
+   [
+    171.5,
+    281.5
+   ]
+  ]
+ },
+ "fox-stand-sing-bare": {
+  "static": "fox",
+  "scale": 0.9250000000000002,
+  "registration": "iou 0.861 on fox-stand-bare frame 0 (gif frame 0), feet put on fox-stand-bare's ground line (+4.9 static px)",
+  "offset": [
+   -270.8064487625391,
+   90.16249999999985
+  ],
+  "cellOrigin": [
+   -223.0,
+   83.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "feet": [
+    228.5,
+    447.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 528.375
+  },
+  "frameSize": [
+   398,
+   454
+  ],
+  "check": {
+   "heightPx": [
+    439,
+    438,
+    438,
+    438,
+    438,
+    439,
+    439,
+    439
+   ],
+   "widthPx": [
+    351,
+    355,
+    383,
+    384,
+    381,
+    348,
+    351,
+    351
+   ],
+   "areaPx": [
+    71308,
+    72827,
+    76099,
+    77694,
+    76191,
+    72519,
+    70916,
+    70914
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 0.23,
+    "areaSpreadPct": 9.33
+   },
+   "feetSpreadPx": 1,
+   "seam": {
+    "medianStep": 17.192,
+    "seamStep": 9.702,
+    "ratio": 0.564
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0007,
+    "creamShareMin": 0.878,
+    "darkShareMax": 0.004
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 0.0,
+    "rebuiltAtGifPx": 9.17
+   }
+  },
+  "travelStatic": null
+ },
+ "fox-fright": {
+  "static": "fox",
+  "scale": 0.9350000000000002,
+  "registration": "iou 0.830 on fox-stand-bare frame 0 (gif frame 0), feet put on fox-stand-bare's ground line (+30.6 static px), every cell on fox-stand-bare's ground line (air: [2, 3, 4])",
+  "offset": [
+   -288.9853699563152,
+   76.86749999999978
+  ],
+  "cellOrigin": [
+   -258.0,
+   70.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "feet": [
+    246.0,
+    454.0
+   ]
+  },
+  "featureArea": {
+   "mustard": 671.625
+  },
+  "frameSize": [
+   392,
+   462
+  ],
+  "check": {
+   "heightPx": [
+    443,
+    396,
+    394,
+    394,
+    356,
+    351,
+    402,
+    441,
+    443
+   ],
+   "widthPx": [
+    343,
+    342,
+    358,
+    358,
+    350,
+    351,
+    339,
+    351,
+    343
+   ],
+   "areaPx": [
+    78248,
+    71221,
+    82106,
+    82106,
+    75112,
+    75820,
+    75834,
+    74112,
+    78248
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 23.23,
+    "areaSpreadPct": 14.35
+   },
+   "feetSpreadPx": 62,
+   "seam": {
+    "medianStep": 44.542,
+    "seamStep": 0.0,
+    "ratio": 0.0
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0005,
+    "creamShareMin": 0.867,
+    "darkShareMax": 0.005
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 0.0,
+    "rebuiltAtGifPx": 9.08
+   }
+  },
+  "travelStatic": null
+ },
+ "fox-putdown": {
+  "static": "fox",
+  "scale": 0.9150000000000001,
+  "registration": "iou 0.803 on fox-sit frame 0 (gif frame 0)",
+  "offset": [
+   -93.63423959286155,
+   17.60699450023401
+  ],
+  "cellOrigin": [
+   -47.0,
+   17.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "seat": [
+    188.5,
+    336.5
+   ],
+   "feet": [
+    140.5,
+    480.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 17825.88888888889
+  },
+  "frameSize": [
+   374,
+   486
+  ],
+  "check": {
+   "heightPx": [
+    466,
+    467,
+    427,
+    427,
+    426,
+    418,
+    418,
+    418,
+    417,
+    417,
+    417
+   ],
+   "widthPx": [
+    315,
+    341,
+    343,
+    339,
+    355,
+    354,
+    359,
+    359,
+    359,
+    358,
+    359
+   ],
+   "areaPx": [
+    83988,
+    94288,
+    90779,
+    89211,
+    97488,
+    90878,
+    90844,
+    91078,
+    90610,
+    90497,
+    90428
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 11.96,
+    "areaSpreadPct": 14.87
+   },
+   "feetSpreadPx": 42,
+   "seam": {
+    "medianStep": 16.112,
+    "seamStep": 47.518,
+    "ratio": 2.949
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0006,
+    "creamShareMin": 0.875,
+    "darkShareMax": 0.006
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 3.2,
+    "rebuiltAtGifPx": 9.27
+   }
+  },
+  "travelStatic": null
+ },
+ "dog-lunge": {
+  "static": "dog",
+  "scale": 1.1700000000000002,
+  "registration": "iou 0.922 on dog-sit frame 0 (gif frame 0), every cell on dog-sit's ground line (air: [2, 3])",
+  "offset": [
+   -211.47341630459255,
+   -82.81161032131786
+  ],
+  "cellOrigin": [
+   -392.0,
+   13.0
+  ],
+  "staticCell": [
+   804,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "feet": [
+    344.0,
+    482.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 0.125
+  },
+  "frameSize": [
+   684,
+   502
+  ],
+  "check": {
+   "heightPx": [
+    474,
+    402,
+    381,
+    357,
+    381,
+    427,
+    482,
+    478
+   ],
+   "widthPx": [
+    379,
+    453,
+    487,
+    508,
+    492,
+    459,
+    395,
+    365
+   ],
+   "areaPx": [
+    109900,
+    112166,
+    117759,
+    101578,
+    118631,
+    117111,
+    116233,
+    106735
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 30.16,
+    "areaSpreadPct": 14.93
+   },
+   "feetSpreadPx": 81,
+   "seam": {
+    "medianStep": 43.162,
+    "seamStep": 62.816,
+    "ratio": 1.455
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0005,
+    "creamShareMin": 0.856,
+    "darkShareMax": 0.007
+   },
+   "staticFigureHeightAtOutPx": 480.0,
+   "rim": {
+    "staticMedianPx": 10.3,
+    "gifBeforeMedianPx": 0.0,
+    "rebuiltAtGifPx": 8.8
+   }
+  },
+  "travelStatic": [
+   -291.2,
+   0.0
+  ]
+ },
+ "uke-on-stump": {
+  "static": "fox",
+  "scale": 0.9150000000000001,
+  "registration": "cut from fox-putdown's last cell (frame_010.png): same cell, same anchors",
+  "offset": [
+   -93.63423959286155,
+   17.60699450023401
+  ],
+  "cellOrigin": [
+   -47.0,
+   17.0
+  ],
+  "staticCell": [
+   675,
+   1024
+  ],
+  "outScale": 0.5,
+  "anchors": {
+   "seat": [
+    188.5,
+    336.5
+   ],
+   "feet": [
+    140.5,
+    480.5
+   ]
+  },
+  "featureArea": {
+   "mustard": 17825.88888888889
+  },
+  "frameSize": [
+   374,
+   486
+  ],
+  "check": {
+   "heightPx": [
+    466,
+    467,
+    427,
+    427,
+    426,
+    418,
+    418,
+    418,
+    417,
+    417,
+    417
+   ],
+   "widthPx": [
+    315,
+    341,
+    343,
+    339,
+    355,
+    354,
+    359,
+    359,
+    359,
+    358,
+    359
+   ],
+   "areaPx": [
+    83988,
+    94288,
+    90779,
+    89211,
+    97488,
+    90878,
+    90844,
+    91078,
+    90610,
+    90497,
+    90428
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 11.96,
+    "areaSpreadPct": 14.87
+   },
+   "feetSpreadPx": 42,
+   "seam": {
+    "medianStep": 16.112,
+    "seamStep": 47.518,
+    "ratio": 2.949
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0006,
+    "creamShareMin": 0.875,
+    "darkShareMax": 0.006
+   },
+   "staticFigureHeightAtOutPx": 480.5,
+   "rim": {
+    "staticMedianPx": 8.5,
+    "gifBeforeMedianPx": 3.2,
+    "rebuiltAtGifPx": 9.27
+   }
+  },
+  "travelStatic": null,
+  "ukeBox": [
+   267,
+   219,
+   360,
+   414
+  ]
+ },
+ "gil-idle": {
+  "static": "gil",
+  "scale": 1.1199999999999999,
+  "registration": "iou 0.991",
+  "offset": [
+   -103.71156076270131,
+   -60.642356630885956
+  ],
+  "cellOrigin": [
+   -82.0,
+   -61.0
+  ],
+  "staticCell": [
+   983,
+   1024
+  ],
+  "outScale": 0.1,
+  "anchors": {
+   "feet": [
+    48.3,
+    105.2
+   ]
+  },
+  "featureArea": {
+   "mustard": 826.625
+  },
+  "frameSize": [
+   109,
+   111
+  ],
+  "check": {
+   "heightPx": [
+    95,
+    99,
+    97,
+    96,
+    97,
+    96,
+    96,
+    96
+   ],
+   "widthPx": [
+    91,
+    95,
+    95,
+    91,
+    92,
+    92,
+    92,
+    92
+   ],
+   "areaPx": [
+    5776,
+    6169,
+    5934,
+    5647,
+    5940,
+    5921,
+    5870,
+    5871
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 4.17,
+    "areaSpreadPct": 8.85
+   },
+   "feetSpreadPx": 0,
+   "seam": {
+    "medianStep": 19.18,
+    "seamStep": 12.039,
+    "ratio": 0.628
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0017,
+    "creamShareMin": 0.881,
+    "darkShareMax": 0.007
+   },
+   "staticFigureHeightAtOutPx": 96.1,
+   "rim": {
+    "staticMedianPx": 17.0,
+    "gifBeforeMedianPx": 6.4,
+    "rebuiltAtGifPx": 15.18
+   }
+  },
+  "travelStatic": null
+ },
+ "gil-fly": {
+  "static": "gil",
+  "scale": 1.1599999999999995,
+  "registration": "iou 0.728 on gil-idle frame 0 (gif frame 0)",
+  "offset": [
+   -97.6946590909688,
+   -42.921716833559
+  ],
+  "cellOrigin": [
+   -47.0,
+   -87.0
+  ],
+  "staticCell": [
+   983,
+   1024
+  ],
+  "outScale": 0.1,
+  "anchors": {
+   "feet": [
+    44.8,
+    107.8
+   ]
+  },
+  "featureArea": {
+   "mustard": 347.875
+  },
+  "frameSize": [
+   109,
+   113
+  ],
+  "check": {
+   "heightPx": [
+    98,
+    90,
+    80,
+    80,
+    84,
+    81,
+    91,
+    97
+   ],
+   "widthPx": [
+    91,
+    89,
+    90,
+    94,
+    93,
+    96,
+    90,
+    89
+   ],
+   "areaPx": [
+    5776,
+    5602,
+    5235,
+    4940,
+    4980,
+    4859,
+    5610,
+    5734
+   ],
+   "sizeDrift": {
+    "heightSpreadPct": 20.69,
+    "areaSpreadPct": 16.92
+   },
+   "feetSpreadPx": 4,
+   "seam": {
+    "medianStep": 19.051,
+    "seamStep": 11.416,
+    "ratio": 0.599
+   },
+   "edgeFringe": {
+    "blueShareMax": 0.0019,
+    "creamShareMin": 0.926,
+    "darkShareMax": 0.008
+   },
+   "staticFigureHeightAtOutPx": 96.1,
+   "rim": {
+    "staticMedianPx": 17.0,
+    "gifBeforeMedianPx": 5.0,
+    "rebuiltAtGifPx": 14.66
+   }
+  },
+  "travelStatic": null
  }
 }

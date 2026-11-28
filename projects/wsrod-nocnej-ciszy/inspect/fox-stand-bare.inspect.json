@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-stand-bare.gif",
+  "file": {
+    "bytes": 834215,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      7.34,
+      10.37,
+      8.69,
+      3.47,
+      9.4,
+      8.29,
+      4.0
+    ],
+    "median_step": 8.29,
+    "max_step": 10.37,
+    "seam_mad": 6.89,
+    "seam_ratio": 0.83,
+    "changed_px_fraction": [
+      0.062,
+      0.084,
+      0.073,
+      0.038,
+      0.078,
+      0.07,
+      0.042
+    ],
+    "border_drift_max": 0.79,
+    "inner_change_max": 19.26,
+    "moving_centroids": [
+      [
+        308.2,
+        415.8
+      ],
+      [
+        322.7,
+        407.1
+      ],
+      [
+        319.9,
+        395.7
+      ],
+      [
+        309.9,
+        394.1
+      ],
+      [
+        317.6,
+        388.4
+      ],
+      [
+        338.6,
+        402.9
+      ],
+      [
+        318.2,
+        420.4
+      ],
+      [
+        319.2,
+        414.6
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-stand-bare.contact.png"
+}

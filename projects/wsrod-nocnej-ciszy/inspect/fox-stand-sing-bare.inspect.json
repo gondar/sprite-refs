@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-stand-sing-bare.gif",
+  "file": {
+    "bytes": 1030360,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      10.47,
+      11.35,
+      11.16,
+      8.37,
+      14.13,
+      6.66,
+      4.84
+    ],
+    "median_step": 10.47,
+    "max_step": 14.13,
+    "seam_mad": 4.51,
+    "seam_ratio": 0.43,
+    "changed_px_fraction": [
+      0.103,
+      0.113,
+      0.118,
+      0.089,
+      0.139,
+      0.067,
+      0.057
+    ],
+    "border_drift_max": 1.89,
+    "inner_change_max": 23.71,
+    "moving_centroids": [
+      [
+        531.8,
+        396.8
+      ],
+      [
+        566.2,
+        379.0
+      ],
+      [
+        569.2,
+        418.4
+      ],
+      [
+        530.7,
+        397.4
+      ],
+      [
+        525.0,
+        420.1
+      ],
+      [
+        548.8,
+        386.3
+      ],
+      [
+        543.6,
+        401.5
+      ],
+      [
+        551.3,
+        401.3
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-stand-sing-bare.contact.png"
+}

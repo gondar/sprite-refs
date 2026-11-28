@@ -1,0 +1,106 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/dog-lunge.gif",
+  "file": {
+    "bytes": 1282695,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 8,
+    "width": 960,
+    "height": 960,
+    "durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "total_ms": 800,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 8,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      52.68,
+      40.96,
+      33.77,
+      37.29,
+      43.85,
+      39.65,
+      3.97
+    ],
+    "median_step": 39.65,
+    "max_step": 52.68,
+    "seam_mad": 18.73,
+    "seam_ratio": 0.47,
+    "changed_px_fraction": [
+      0.322,
+      0.258,
+      0.214,
+      0.235,
+      0.274,
+      0.243,
+      0.033
+    ],
+    "border_drift_max": 1.62,
+    "inner_change_max": 69.97,
+    "moving_centroids": [
+      [
+        485.5,
+        519.2
+      ],
+      [
+        473.0,
+        522.2
+      ],
+      [
+        488.9,
+        512.9
+      ],
+      [
+        454.5,
+        518.8
+      ],
+      [
+        463.3,
+        522.3
+      ],
+      [
+        489.4,
+        550.5
+      ],
+      [
+        494.2,
+        504.0
+      ],
+      [
+        493.4,
+        504.6
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/dog-lunge.contact.png"
+}
