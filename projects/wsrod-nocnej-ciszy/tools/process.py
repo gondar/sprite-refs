@@ -63,7 +63,7 @@ CLIPS = {
     "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=150, loop=False, pre_exact=True, dissolve=[1, 3],
                         ends_exact=[(0, "fox-sit", (0, 0))]),
     "dog-lunge":   dict(static="dog", reg=("clip", "dog-sit", 0), anchor="static", ms=100, loop=False, ground="each",
-                        air={2: None, 3: None}, shift=json.loads(os.environ.get("LUNGE_SHIFT", "[[0,0],[141,0],[21,0],[-100.2,0],[-220.2,0],[-248.1,0],[-292.4,0],[-291.2,0]]")),
+                        air={2: None, 3: None}, dissolve=json.loads(os.environ.get("LUNGE_DS", "[1, 2, 3, 4, 5, 6]")), shift=json.loads(os.environ.get("LUNGE_SHIFT", "[[0,0],[141,0],[21,0],[-100.2,0],[-220.2,0],[-248.1,0],[-292.4,0],[-291.2,0]]")),
                         ends_exact=[(0, "dog-sit", (0, 0)), (-1, "dog-bark", "last")]),
     "gil-idle":    dict(static="gil", reg="iou", anchor="static", ms=140, loop=True, out=.1, main_only=True),
     "gil-fly":     dict(static="gil", reg=("clip", "gil-idle", 0), anchor="static", ms=70, loop=True, out=.1, main_only=True),

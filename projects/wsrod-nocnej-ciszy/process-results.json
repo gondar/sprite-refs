@@ -1588,43 +1588,61 @@
   "check": {
    "heightPx": [
     474,
+    473,
     402,
+    442,
     381,
+    379,
     357,
+    433,
     381,
     427,
+    427,
+    481,
     482,
     478
    ],
    "widthPx": [
     379,
+    466,
     453,
+    530,
     487,
+    583,
     508,
+    546,
     492,
+    503,
     459,
+    458,
     395,
     365
    ],
    "areaPx": [
     109900,
+    144543,
     112166,
+    158078,
     117759,
+    148801,
     101578,
+    146188,
     118631,
+    143990,
     117111,
+    132685,
     116233,
     106735
    ],
    "sizeDrift": {
-    "heightSpreadPct": 30.16,
-    "areaSpreadPct": 14.93
+    "heightSpreadPct": 29.07,
+    "areaSpreadPct": 47.8
    },
    "feetSpreadPx": 81,
    "seam": {
-    "medianStep": 43.162,
+    "medianStep": 21.066,
     "seamStep": 62.816,
-    "ratio": 1.455
+    "ratio": 2.982
    },
    "edgeFringe": {
     "blueShareMax": 0.0005,

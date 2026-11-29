@@ -32,7 +32,7 @@ POSE = {"fox-sit": "static pose (fox.webp)", "fox-sing": "static pose (fox-sing.
         "fox-stand-sing-bare": "fox-stand-bare's pose (frame 0 registered on fox-stand-bare's frame 0)",
         "fox-fright": "one-shot, 10 cells: cell 0 and the last = fox-stand-bare's frame 0; cells 2 and 6 half-way cross-fades (the take-off and the landing, smear cells)",
         "fox-putdown": "one-shot, 11 cells: cell 0 = fox-sit's frame 0, then two half-way cross-fade cells (1, 4) and the GIF's 8 frames; the last cell is the seated fox without his ukulele, which leans on the stump",
-        "dog-lunge": "one-shot, 8 cells: cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); the cells between on the ground line except the two in the air",
+        "dog-lunge": "one-shot, 14 cells: cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); the GIF's cells on the ground line except the two in the air, a half-way cross-fade (a smear cell) before each of them",
         "gil-idle": "static pose (gil.webp, made from this GIF's frame 0)", "gil-fly": "flying on the spot, the body registered on gil-idle's frame 0",
         "uke-on-stump": "the ukulele alone, cut from fox-putdown's last cell: the same cell and anchors, so it lands on the same pixels",
         "hen-idle": "static pose", "duck-idle": "static pose", "rabbit-idle": "static pose"}
