@@ -48,3 +48,27 @@ e = dict(R["fox-putdown"]); e.update(registration="cut from fox-putdown's last c
          ukeBox=[int(x) for x in (xx[body].min(), yy[body].min(), xx[body].max(), yy[body].max())])
 R["uke-on-stump"] = e; json.dump(R, open(os.path.join(HERE, "process-results.json"), "w"), indent=1, default=float)
 print("uke box", e["ukeBox"], "px", int(body.sum()), "rim", round(rim_px, 2))
+
+# the seated fox without his ukulele (the put-down's last cell minus the prop's pixels): the hop's first cell and what
+# its GIF is registered on (the prop is drawn on its own from then on)
+bare = a.copy(); cut = out[..., 3] > 0
+bare[cut & body] = 0
+rimcut = cut & ~body & ~((r > .55) & (g < .42))   # the ukulele's paper rim, not his fur
+bare[rimcut] = 0
+# what is left of the ukulele's ink outline and rim beside his shin: small loose bits once the fox's own body is taken
+# as the largest piece
+lab_, n_ = nd.label(bare[..., 3] > 0)
+if n_ > 1:
+    sz_ = nd.sum(bare[..., 3] > 0, lab_, range(1, n_ + 1)); bare[lab_ != 1 + int(np.argmax(sz_))] = 0
+near = nd.binary_dilation(cut, iterations=4) & ~((r > .5) & (g < .45)) & (yy > H * .55) & (xx > W * .62)
+bare[near & ~nd.binary_erosion(bare[..., 3] > 0, iterations=6)] = 0
+# a paper rim where the ukulele hid his shin
+bm = bare[..., 3] > 127; dd = nd.distance_transform_edt(~bm)
+rr = (dd > 0) & (dd <= rim_px * (1 + .22 * noise)) & (bare[..., 3] == 0) & (yy > H * .5) & (xx > W * .55)
+bare[rr, :3] = P.CREAM; bare[rr, 3] = 255
+od2 = os.path.join(HERE, "frames", "fox-putdown-bare"); os.makedirs(od2, exist_ok=True)
+Image.fromarray(bare).save(os.path.join(od2, "frame_000.png"))
+R = json.load(open(os.path.join(HERE, "process-results.json")))
+e2 = dict(R["fox-putdown"]); e2.update(registration="fox-putdown's last cell without the ukulele (uke_prop.py)"); R["fox-putdown-bare"] = e2
+json.dump(R, open(os.path.join(HERE, "process-results.json"), "w"), indent=1, default=float)
+print("fox-putdown-bare written")

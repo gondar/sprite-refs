@@ -1,0 +1,138 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-standup-bare.gif",
+  "file": {
+    "bytes": 1093737,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 12,
+    "width": 768,
+    "height": 768,
+    "durations_ms": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "total_ms": 960,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 12,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      11.99,
+      20.56,
+      17.41,
+      15.58,
+      22.39,
+      26.97,
+      24.54,
+      14.16,
+      17.75,
+      14.91,
+      2.92
+    ],
+    "median_step": 17.41,
+    "max_step": 26.97,
+    "seam_mad": 33.47,
+    "seam_ratio": 1.92,
+    "changed_px_fraction": [
+      0.116,
+      0.196,
+      0.165,
+      0.146,
+      0.203,
+      0.251,
+      0.233,
+      0.13,
+      0.16,
+      0.141,
+      0.036
+    ],
+    "border_drift_max": 2.9,
+    "inner_change_max": 42.33,
+    "moving_centroids": [
+      [
+        422.8,
+        401.7
+      ],
+      [
+        429.7,
+        407.2
+      ],
+      [
+        435.3,
+        418.2
+      ],
+      [
+        438.0,
+        418.4
+      ],
+      [
+        423.8,
+        423.4
+      ],
+      [
+        416.0,
+        409.1
+      ],
+      [
+        412.8,
+        383.1
+      ],
+      [
+        399.0,
+        365.0
+      ],
+      [
+        399.3,
+        372.4
+      ],
+      [
+        398.8,
+        360.5
+      ],
+      [
+        400.0,
+        345.9
+      ],
+      [
+        399.6,
+        344.8
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-standup-bare.contact.png"
+}

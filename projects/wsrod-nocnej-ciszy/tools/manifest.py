@@ -31,10 +31,10 @@ POSE = {"fox-sit": "static pose (fox.webp)", "fox-sing": "static pose (fox-sing.
         "fox-tiptoe-bare": "sneaking tiptoe without the ukulele, paws raised (registered on fox-stand-bare's frame 0, every cell on its ground line)",
         "fox-stand-sing-bare": "fox-stand-bare's pose (frame 0 registered on fox-stand-bare's frame 0)",
         "fox-fright": "one-shot, 12 cells (12-frame GIF, review 2026-11-29: no cross-fade cells): the first and the last are fox-stand-bare's frame 0",
-        "fox-putdown": "one-shot, 13 cells: cell 0 = fox-sit's frame 0, then the 12-frame GIF (no cross-fade cells); the last cell is the seated fox without his ukulele, which leans on the stump",
-        "dog-lunge": "one-shot, 12 cells (12-frame GIF): cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); each cell placed so the hind paws stay put as he pushes off and the front paws as he lands; on the ground line except the two in the air",
+        "fox-putdown": "one-shot, 12 cells: the 12-frame GIF c4, drawn from fox-sit's frame 0 (cell 0 is its redraw, registered on it, iou .85; no cross-fade cells); the last cell is the seated fox without his ukulele, which leans on the stump",
+        "dog-lunge": "one-shot, 12 cells (12-frame GIF): cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); each cell placed so his middle travels on one eased curve (re-review 2026-11-29); on the ground line except the two in the air",
         "gil-idle": "static pose (gil.webp, made from this GIF's frame 0)", "gil-fly": "flying on the spot, the body registered on gil-idle's frame 0",
-        "fox-hop-bare": "one-shot, 12 cells: cell 0 = fox-putdown's last cell (seated, paws free), the last = fox-tiptoe-bare's cell 7 (where the walk starts); stands up, crouches, hops, lands — on the spot, the page carries him (eased) to the left of the stump",
+        "fox-hop-bare": "one-shot, 18 cells (tools/combine.py): the slow stand-up fox-standup-bare (12: the seated fox without his ukulele, leans, presses on the stump, rises to a crouch on it) + fox-hop-bare c2's cells 7–12 (takes off, two cells in the air coming down off the stump, lands on tiptoe = fox-tiptoe-bare's cell 7)",
         "uke-on-stump": "the ukulele alone, cut from fox-putdown's last cell: the same cell and anchors, so it lands on the same pixels",
         "hen-idle": "static pose", "duck-idle": "static pose", "rabbit-idle": "static pose"}
 MOVE = {"fox-sit": "strums twice, small head nod, scarf end and tail tip sway", "fox-sing": "sings (mouth open/half-open), head sway, strums",

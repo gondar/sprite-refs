@@ -63,13 +63,24 @@ CLIPS = {
     "fox-fright":  dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=80, loop=False, feet_on=True,
                         ground="each", air={4: None, 5: None, 6: None},
                         ends_exact=[(0, "fox-stand-bare", (0, 0)), (-1, "fox-stand-bare", (0, 0))]),
-    "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=80, loop=False, pre_exact=True,
-                        ends_exact=[(0, "fox-sit", (0, 0))]),
+    # re-review 2026-11-29: the GIF (c4) starts on fox-sit's own frame 0 and ends on c3's last cell (fox-putdown-end,
+    # kept: the hop and the ukulele prop start from it)
+    # re-review 2026-11-29: c4 is drawn from fox-sit's own frame 0 (cell 0 is that frame, then the GIF's own redraw of
+    # it, then its 11 steps) to the c3 put-down's last pose; the hop and the ukulele prop start from its last cell
+    "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=80, loop=False),   # cell 0 = the GIF's own redraw of fox-sit f0 (iou .85): the page cross-fades into it, same pose
     "dog-lunge":   dict(static="dog", reg=("clip", "dog-sit", 0), anchor="static", ms=80, loop=False, ground="each",
                         air={4: None, 5: None}, shift_gif=json.loads(os.environ.get("LUNGE_SHIFT", "[0, -26, -34, -98, -169, -185, -200, -197, -223, -248, -258, -263]")),
+                        # re-re-review 2026-11-29: then each cell nudged (layout units) so the dog's middle travels on one
+                        # eased curve from the sitting dog to the barking one (no jumps, always toward the fox)
+                        shift_u=[0.0, 1.85, 0.02, 7.49, 16.68, 13.74, 13.56, 11.04, 8.94, 6.28, 6.22, 0.0],
                         ends_exact=[(0, "dog-sit", (0, 0)), (-1, "dog-bark", "last")]),
-    "fox-hop-bare": dict(static="fox", reg=("clip", "fox-tiptoe-bare", 11), anchor="feet", ms=80, loop=False, ground="each", air={6: None},
-                        ends_exact=[(0, "fox-putdown", (0, 0), "last"), (-1, "fox-tiptoe-bare", (0, 0), 7)]),
+    # re-re-review 2026-11-29: a slow stand-up (12 frames) from the seated fox without his ukulele to the hop's crouch
+    # (fox-hop-bare's cell 6), so no step before the take-off is a pop; tools/combine.py puts it in front of the hop's
+    # cells 7–12 as one strip
+    "fox-standup-bare": dict(static="fox", reg=("ends2", "fox-putdown-bare", 0, "fox-hop-c2", 6), anchor="feet", ms=80, loop=False, ground="each", hop_down=[99, 100],
+                        ends_exact=[(0, "fox-putdown-bare", (0, 0)), (-1, "fox-hop-c2", (0, 0), 6)]),
+    "fox-hop-bare": dict(static="fox", reg=("ends2", "fox-putdown-bare", 0, "fox-tiptoe-bare", 7), anchor="feet", ms=80, loop=False, pre_exact=True, hop_down=[6, 9], ground="each", air={6: None},
+                        ends_exact=[(0, "fox-putdown-bare", (0, 0)), (-1, "fox-tiptoe-bare", (0, 0), 7)]),
     "gil-idle":    dict(static="gil", reg="iou", anchor="static", ms=140, loop=True, out=.1, main_only=True),
     "gil-fly":     dict(static="gil", reg=("clip", "gil-idle", 0), anchor="static", ms=70, loop=True, out=.1, main_only=True),
     "hen-idle":    dict(static="hen", reg="iou", anchor="static", ms=160, loop=True, out=.25),
@@ -242,10 +253,12 @@ def squash(cell, sy):
     return out
 
 
-def register_clip(results, sibn, frame, sim, s_rim, noise, depth):
-    """register one GIF frame (with a provisional rim) on a processed sibling strip's frame 0, in static-cell space."""
+def register_clip(results, sibn, frame, sim, s_rim, noise, depth, cell=0):
+    """register one GIF frame (with a provisional rim) on a processed sibling strip's cell (frame 0 by default, "last"),
+    in static-cell space."""
     sib = results[sibn]; so = sib["outScale"]; offx, offy = 400, 200
-    f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")).convert("RGBA"))
+    fs = sorted(f for f in os.listdir(os.path.join(HERE, "frames", sibn)) if f.startswith("frame_"))
+    f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, fs[-1] if cell == "last" else fs[cell])).convert("RGBA"))
     big = resize_rgba(f0, (round(f0.shape[1] / so), round(f0.shape[0] / so)))
     T = np.zeros((sim.shape[0] + 400, sim.shape[1] + 800), bool)
     ox, oy = int(sib["cellOrigin"][0]) + offx, int(sib["cellOrigin"][1]) + offy
@@ -280,6 +293,22 @@ def main(names):
         elif reg[0] == "clip":
             iou, s, dx, dy = register_clip(results, reg[1], frames[reg[2]], sim, s_rim, noise, depth)
             how = "iou %.3f on %s frame 0 (gif frame %d)" % (iou, reg[1], reg[2] % len(frames))
+        elif reg[0] == "ends2":   # (ends2, sibA, cellA, sibB, cellB): frame 0 on A's cell, the last on B's, between by height
+            ia, sa, xa, ya = register_clip(results, reg[1], frames[0], sim, s_rim, noise, depth, reg[2])
+            # the first frame by its figure's height and its feet's middle instead (an IoU fit between two drawings of a
+            # pose leans on the parts that differ): the same height as the target cell, feet on its feet
+            sib = results[reg[1]]; so = sib["outScale"]
+            tm = np.array(Image.open(os.path.join(HERE, "frames", reg[1], "frame_000.png")))[..., 3] > 127
+            ty, tx = np.nonzero(tm); tH = (ty.max() - ty.min() + 1) / so; tB = sib["cellOrigin"][1] + (ty.max() + .5) / so
+            tX = sib["cellOrigin"][0] + (tx[ty > ty.max() - 40].mean() + .5) / so
+            pv, _ = rebuild_rim(frames[0], s_rim / sa, noise, depth); gm = mask_from(pv); gy, gx = np.nonzero(gm)
+            sa = tH / (gy.max() - gy.min() + 1); ya = tB - sa * (gy.max() + .5); xa = tX - sa * (gx[gy > gy.max() - 40 / sa].mean() + .5)
+            ib, sb, xb, yb = register_clip(results, reg[3], frames[-1], sim, s_rim, noise, depth, reg[4])
+            hs = [float(np.ptp(np.nonzero(mask_from(f).any(1))[0])) for f in frames]
+            u = [min(1, max(0, (h - hs[0]) / (hs[-1] - hs[0]))) for h in hs]
+            s = [sa + (sb - sa) * k for k in u]; dx = [xa + (xb - xa) * k for k in u]; dy = [ya + (yb - ya) * k for k in u]
+            how = "ends2: frame 0 iou %.3f on %s#%s (scale %.3f), last iou %.3f on %s#%s (scale %.3f), between by height" % (ia, reg[1], reg[2], sa, ib, reg[3], reg[4], sb)
+            reg = ("clip", reg[3])   # the ground line below: the walk's
         elif reg[0] == "ends":
             ia, sa, xa, ya = register_clip(results, reg[1], frames[0], sim, s_rim, noise, depth)
             ib, sb, xb, yb = register_clip(results, reg[2], frames[-1], sim, s_rim, noise, depth)
@@ -320,6 +349,8 @@ def main(names):
                 DX[i] += sx_; DY[i] += sy_
             for i, sg in enumerate(cfg.get("shift_gif") or []):   # GIF px (cell-left = toward the face) → static px
                 DX[i] += sg * S[i]
+            for i, su in enumerate(cfg.get("shift_u") or []):     # layout units → static px (the strip's pxPerU at the out scale)
+                DX[i] += su * 4.8333 / cfg.get("out", OUT_SCALE)
             if cfg.get("ground") == "each":
                 sibn = reg[1]; sib = results[sibn]; f0m = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")))[..., 3] > 127
                 line = sib["cellOrigin"][1] + (np.nonzero(f0m.any(1))[0].max() + .5) / sib["outScale"]
@@ -327,6 +358,12 @@ def main(names):
                 bot = [DY[i] + S[i] * (np.nonzero(mask_from(b).any(1))[0].max() + .5) for i, b in enumerate(built)]
                 gif_bot = [float(np.nonzero(mask_from(f).any(1))[0].max() + .5) for f in frames]
                 for i in range(len(built)):
+                    hd = cfg.get("hop_down")   # (take-off, landing): before it on the seat's line (he stands up ON the stump),
+                    if hd:                     # between them down from it, from the landing on the ground line
+                        sl = results[cfg["reg"][1]]; smk = np.array(Image.open(os.path.join(HERE, "frames", cfg["reg"][1], "frame_000.png")))[..., 3] > 127
+                        seat = sl["cellOrigin"][1] + (np.nonzero(smk.any(1))[0].max() + .5) / sl["outScale"]
+                        k = min(1, max(0, (i - hd[0] + 1) / (hd[1] - hd[0] + 1)))
+                        DY[i] += seat + (line - seat) * k - bot[i]; continue
                     if i in air or str(i) in air:   # in the air: as high above the line as the GIF drew it
                         DY[i] += line - bot[i] - S[i] * (gif_bot[0] - gif_bot[i])
                     else:

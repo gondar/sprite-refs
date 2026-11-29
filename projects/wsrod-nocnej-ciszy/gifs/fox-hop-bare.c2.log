@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "out": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-hop-bare.c2.gif",
+  "latency_s": 25.4,
+  "bytes": 1068632,
+  "usage": {
+    "output_tokens": 3922,
+    "input_tokens_details": {
+      "text_tokens": 688,
+      "image_tokens": 2048
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 3922
+    },
+    "total_tokens": 6658,
+    "input_tokens": 2736
+  },
+  "est_cost_usd": 0.13748
+}
