@@ -74,7 +74,7 @@ code { font-family: var(--mono); font-size: .85em; }
 
 <div class="wrap">
   <section class="lede">
-    <span class="status">W grze · 28 listopada, runda 3: ukulele na pniu, lis skrada się za pniem i za psem, pies skacze i szczeka na lisa, lis się płoszy, gil, mruczący pies, spadająca gwiazda</span>
+    <span class="status">W grze · 29 listopada, po przeglądzie rundy 3: ukulele na pniu, lis skrada się za pniem i za psem, pies skacze i szczeka na lisa, lis się płoszy, gil, mruczący pies, spadająca gwiazda</span>
     <h1>Wśród nocnej ciszy: animacje postaci</h1>
     <p>Lis i pies ruszają się z <b>zatwierdzonych rysunków</b>: każda animacja powstała z obrazka postaci jako wzoru, a potem została ustawiona na <b>dokładnie tę samą wielkość i ten sam punkt</b> co obecny stillek, więc przy podmianie nic nie skacze. Ruchy są proste i zapętlone: pierwsza klatka = ostatnia. Wyjątek to budzenie psa: gra raz, od pierwszej klatki śpiącego psa do pierwszej klatki siedzącego, więc nic nie przeskakuje ani na wejściu, ani na wyjściu.</p>
     <p>Na górze cała scena tak, jak zobaczy ją telefon (844 × 390). Niżej <b>prawdziwa gra</b> przewijana po nowych scenach (runda 3), potem każda animacja osobno, na kawałku wioski, obok stillka, który zastępuje. Przełącznik „Obecne stillki” pokazuje, co gra rysuje, gdy animacja się nie wczyta.</p>
@@ -253,6 +253,7 @@ const CARDS = [
   { clip: "fox-sing", state: "fox.sing", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true },
   { clip: "fox-putdown", state: "fox.putdown", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true, oneShot: true, stillNote: "bez animacji: siedzący lis" },
   { clip: "uke-on-stump", state: "prop.uke", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true, stillNote: "bez animacji: brak ukulele" },
+  { clip: "fox-hop-bare", state: "fox.stand", place: [150, 1262], feet: true, crop: [-90, -140, 180, 150], plate: true, oneShot: true, stillNote: "bez animacji: stojący lis przesuwany łukiem" },
   { clip: "fox-tiptoe-bare", state: "fox.tiptoe", place: [600, 1256], feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },
   { clip: "fox-stand-bare", state: "fox.stand", place: PLACE.foxEnd, feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },
   { clip: "fox-stand-sing-bare", state: "fox.stand", place: PLACE.foxEnd, feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },

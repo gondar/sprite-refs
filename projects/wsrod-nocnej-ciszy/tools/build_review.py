@@ -21,10 +21,11 @@ PL = {
  "fox-stand-bare": ("stoi z pustymi łapami złożonymi przy piersi, oddycha, mruga, koniec szalika i ogon lekko się kołyszą", "poza stojącego lisa bez ukulele (ukulele zostało na pniu)"),
  "fox-tiptoe-bare": ("skrada się na palcach z łapkami w górze, dwa kroki na pętlę; łapa na ziemi cofa się pod nim, a gra przesuwa go dokładnie o tyle, więc stopa stoi w miejscu", "bez ukulele, każda klatka stopami na linii śniegu"),
  "fox-stand-sing-bare": ("śpiewa na stojąco: zamyka oczy, otwiera pyszczek, rozkłada łapy i składa je z powrotem", "poza stojącego lisa bez ukulele"),
- "fox-fright": ("płoszy się: wytrzeszcza oczy, podskakuje do tyłu z sierścią dęba i ogonem jak szczotka, ląduje, uspokaja się", "jednorazowa, 10 komórek: pierwsza i ostatnia to klatka 1 stojącego lisa; dwie komórki przejścia (odbicie i lądowanie) są przenikaniem"),
- "fox-putdown": ("bierze ukulele z kolan, opuszcza je za gryf i stawia oparte o pień, puszcza, kładzie łapy na kolanach", "jednorazowa, 11 komórek: pierwsza to klatka 1 siedzącego lisa, dwie komórki przenikania (wejście i podniesienie ukulele)"),
+ "fox-fright": ("płoszy się: wytrzeszcza oczy, przysiada, podskakuje z sierścią dęba i ogonem jak szczotka, ląduje, uspokaja się", "jednorazowa, 12 klatek narysowanych (bez przenikania); pierwsza i ostatnia to klatka 1 stojącego lisa"),
+ "fox-putdown": ("przestaje brzdąkać, unosi ukulele, opuszcza je za gryf i stawia oparte o pień, puszcza, kładzie łapy na kolanach", "jednorazowa, 13 komórek: pierwsza to klatka 1 siedzącego lisa, potem 12 klatek narysowanych"),
  "uke-on-stump": ("leży (nie rusza się)", "wycięte z ostatniej komórki odkładania: te same piksele, w tym samym miejscu"),
- "dog-lunge": ("przysiada, odbija się, leci z łapami do przodu, ląduje i siada ze szczeknięciem", "jednorazowa: pierwsza komórka to klatka 1 siedzącego psa, ostatnia to klatka 1 szczekającego, przesunięta o długość skoku; w grze odbity, w stronę lisa"),
+ "dog-lunge": ("przysiada, odbija się, leci z łapami do przodu, ląduje i siada ze szczeknięciem", "jednorazowa, 12 klatek narysowanych: pierwsza to klatka 1 siedzącego psa, ostatnia to klatka 1 szczekającego, przesunięta o długość skoku; tylne łapy stoją przy odbiciu, przednie przy lądowaniu; w grze odbity, w stronę lisa"),
+ "fox-hop-bare": ("wstaje z pnia, przysiada, podskakuje i ląduje na palcach; gra przenosi go łagodnie na lewo od pnia", "jednorazowa, 12 komórek: pierwsza to ostatnia klatka odkładania, ostatnia to klatka 8 chodu (tam zaczyna się chód)"),
  "gil-idle": ("puszy się, przechyla główkę, ćwierka, mruga", "nowa postać: gil (ta sama technika co kura)"),
  "gil-fly": ("macha skrzydłami w miejscu; po niebie prowadzi go gra", "tułów na klatce 1 siedzącego gila"),
 }
@@ -33,7 +34,7 @@ for k, (m, p) in PL.items():
     man["clips"][k]["motion"], man["clips"][k]["pose"] = m, p
 missing = {
  "Pozostałe stany": "pies: przechyla głowę, uszy, merdanie, opada, kładzie się, ziewa, śpiewa, obrót do lisa (papierowe odbicie z kodu); lis: stroi, zachwyt; kura wygląda z kurnika, kaczka idzie, królik uszy i serce, śpiew kury, kaczki, królika i gila. Zostają animacje najbliższe z ruchem z kodu.",
- "Runda 3 – do decyzji": "w kroku lisa raz na pętlę (klatka 8) tylna łapa sama z siebie przesuwa się o ~4 jednostki do przodu – tak jest narysowana; płoszenie i odkładanie mają po dwie komórki przenikania (wyglądają jak rozmycie ruchu). Jeśli przeszkadzają, kolejna generacja.",
+ "Po przeglądzie rundy 3": "komórki przenikania usunięte (odkładanie, płoszenie, skok psa narysowane od nowa po 12 klatek), skok z pnia to osobna animacja, tylna łapa w klatce 8 chodu poprawiona ręcznie, stopy na uderzeniu, ścieżka za pniem niżej. Lądowanie gila to wciąż krótkie przenikanie z lotu w siedzenie.",
 }
 foot = (f"Zrobione narzędziem generate-game-gifs (gpt-image-2.6-flare, GIF przez APIYI, wysoka jakość, zatwierdzony rysunek jako wzór): "
         f"{len(man['clips'])} animacji z {sum(1 for j in jobs if j.get('state') == 'ok')} udanych zamówień (27 listopada: budzenie psa i śpiew lisa; 28 listopada, runda 3: lis bez ukulele – stoi, skrada się, śpiewa –, odkładanie ukulele (z drugiej próby), płoszenie, skok psa, gil siedzący i w locie; ukulele na pniu wycięte z odkładania), koszt szacunkowy ${cost:.2f}. Obwódka z papieru odtworzona w tej samej szerokości co na stillkach. "

@@ -30,7 +30,15 @@ for _ in range(OUTLINE): body = nd.binary_dilation(body) & (dark | fill | body)
 body &= A
 out = np.zeros_like(a); out[body] = a[body]; out[body, 3] = 255
 rim_px = P.rim_width(np.array(Image.open(os.path.join(P.ART, "fox.webp")).convert("RGBA")))[0] * R["fox-putdown"]["outScale"]
-noise = P.noise_field((H, W)); d = nd.distance_transform_edt(~body); ring = (d > 0) & (d <= rim_px * (1 + .22 * noise))
+noise = P.noise_field((H, W)); d = nd.distance_transform_edt(~body)
+# the cell's own paper rim round the ukulele is kept as it is (the same pixels as the strip's last cell); a new rim
+# only where the ukulele touched his shin and had none
+light = A & (rgb.sum(-1) > 2.0)
+own = (d > 0) & (d <= rim_px + 2) & light
+out[own] = a[own]
+foxred = (r > .55) & (g < .42) & (b < .35)   # a sliver of his red shin the closing pulled in: not the ukulele's
+out[foxred & body] = 0; body &= ~foxred
+ring = (d > 0) & (d <= rim_px * (1 + .22 * noise)) & ~own
 out[ring, :3] = P.CREAM; out[ring, 3] = 255
 od = os.path.join(HERE, "frames", "uke-on-stump"); os.makedirs(od, exist_ok=True)
 Image.fromarray(out).save(os.path.join(od, "frame_000.png"))
