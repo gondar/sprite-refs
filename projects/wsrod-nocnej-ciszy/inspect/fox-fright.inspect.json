@@ -1,7 +1,7 @@
 {
   "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-fright.gif",
   "file": {
-    "bytes": 1161855,
+    "bytes": 931099,
     "signature": "GIF89a",
     "ok": true
   },
@@ -10,20 +10,24 @@
     "identical_adjacent_pairs": 0
   },
   "numbers": {
-    "frames": 8,
-    "width": 960,
-    "height": 960,
+    "frames": 12,
+    "width": 768,
+    "height": 768,
     "durations_ms": [
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
     ],
-    "total_ms": 800,
+    "total_ms": 960,
     "loop": 0,
     "loop_meaning": "forever",
     "disposal": [
@@ -34,75 +38,101 @@
       2,
       2,
       2,
+      2,
+      2,
+      2,
+      2,
       2
     ],
     "has_transparency": true,
-    "transparent_frames": 8,
+    "transparent_frames": 12,
     "palette_transparency_index": null,
     "consistent_size": true
   },
   "metrics": {
     "adjacent_mad": [
-      17.88,
-      30.98,
-      22.02,
-      25.71,
-      26.79,
-      20.82,
-      3.1
+      4.8,
+      12.76,
+      23.13,
+      27.94,
+      26.59,
+      26.81,
+      33.33,
+      23.68,
+      17.87,
+      10.11,
+      6.05
     ],
-    "median_step": 22.02,
-    "max_step": 30.98,
-    "seam_mad": 3.54,
-    "seam_ratio": 0.16,
+    "median_step": 23.13,
+    "max_step": 33.33,
+    "seam_mad": 14.47,
+    "seam_ratio": 0.63,
     "changed_px_fraction": [
-      0.173,
-      0.295,
+      0.051,
+      0.123,
+      0.215,
+      0.296,
+      0.257,
+      0.248,
+      0.352,
       0.228,
-      0.255,
-      0.26,
-      0.205,
-      0.043
+      0.173,
+      0.103,
+      0.064
     ],
-    "border_drift_max": 6.23,
-    "inner_change_max": 37.35,
+    "border_drift_max": 2.33,
+    "inner_change_max": 35.82,
     "moving_centroids": [
       [
-        481.0,
-        513.0
+        379.5,
+        320.4
       ],
       [
-        506.0,
-        497.8
+        381.8,
+        317.5
       ],
       [
-        477.6,
-        452.9
+        389.2,
+        334.6
       ],
       [
-        460.5,
-        465.4
+        385.3,
+        348.3
       ],
       [
-        437.6,
-        496.9
+        373.7,
+        379.6
       ],
       [
-        484.6,
-        505.5
+        349.7,
+        355.1
       ],
       [
-        480.2,
-        514.0
+        336.5,
+        351.4
       ],
       [
-        479.9,
-        509.5
+        363.1,
+        364.2
+      ],
+      [
+        379.7,
+        340.4
+      ],
+      [
+        376.9,
+        337.3
+      ],
+      [
+        390.1,
+        341.1
+      ],
+      [
+        387.1,
+        336.0
       ]
     ]
   },
-  "warnings": [
-    "frame border changes by up to 6.2: background/camera not static"
-  ],
+  "warnings": [],
   "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-fright.contact.png"
 }

@@ -1,0 +1,21 @@
+Create a transparent-background animated GIF of the red fox from the reference pictures: slim and cheeky, narrow half-closed eyes and a sly smile, long pointed snout with a black nose, cream muzzle, cheeks and chest, black lower legs and paws, a big bushy red tail with a cream tip, a red knitted scarf wound round his neck with one long end flying out behind his head. He has NO ukulele in this animation: his front paws are empty (ignore any leftover outline beside his knee in the first picture).
+Draw it in exactly the same style as the reference pictures: a vintage Eastern European folk-storybook linocut print, bold irregular black ink outline, a thin cream paper rim around the whole silhouette, flat fills of vermilion red, aged cream and charcoal black, short carved hatching lines in the fur. Flat colours, no gradients, no glossy shading, no 3D.
+
+The two reference pictures are on the same square canvas as the animation frames, at the exact size and place the fox must have in the first and in the last frame: keep that size.
+
+A small hop down off a seat for a children's game, played once (not a loop), 12 frames, each only a small step from the one before:
+frame 1: sitting on an invisible seat exactly as in the FIRST reference picture, paws on his knees;
+frame 2: he leans forward a little, paws lifting off his knees;
+frame 3: he pushes up, his bottom leaving the seat;
+frame 4: half standing, knees bent, paws held up in front of his chest;
+frame 5: a little crouch, ready to hop, tail up;
+frame 6: he springs up, both hind feet just leaving the ground line, body stretched;
+frame 7: in the air, feet tucked, ears up, tail streaming;
+frame 8: still in the air, coming down, legs reaching for the ground;
+frame 9: his toes touch the ground;
+frame 10: landing, knees bent, body low, paws up at his chest;
+frame 11: straightening up;
+frames 12: standing on tiptoe exactly as in the SECOND reference picture, one hind foot forward and one back, both on the ground, paws held up at his chest, a sly sideways smile.
+He hops on the spot: his body stays centred in the picture (the game moves him). The same fox, the same size, the same scarf in every frame. Exactly two legs and two arms.
+
+12 equal-size frames, the whole fox fully visible in every frame. Clean transparent background only — no ukulele, no seat, no stump, no ground, no scene, no shadow, no text, no motion lines, no borders, no extra objects, no second character.

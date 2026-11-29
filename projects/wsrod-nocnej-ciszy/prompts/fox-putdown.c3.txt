@@ -1,0 +1,19 @@
+Create a transparent-background animated GIF of the red fox from the reference pictures: slim and cheeky, narrow half-closed eyes and a sly smile, long pointed snout with a black nose, cream muzzle, cheeks and chest, black lower legs and paws, a big bushy red tail with a cream tip, a red knitted scarf wound round his neck with one long end flying out behind his head, and a small mustard-yellow ukulele with an olive-green neck.
+Draw it in exactly the same style as the reference pictures: a vintage Eastern European folk-storybook linocut print, bold irregular black ink outline, a thin cream paper rim around the whole silhouette, flat fills of vermilion red, aged cream, charcoal black, mustard yellow and olive green, short carved hatching lines in the fur. Flat colours, no gradients, no glossy shading, no 3D.
+
+The two reference pictures are on the same square canvas as the animation frames, at the exact size and place the fox must have. The FIRST is the first frame. The SECOND shows only where the ukulele must end up — standing upright on the ground beside his feet, its body at the bottom, its neck leaning up and to the left; it is a rough paste-up, so draw his right knee and leg whole, not cut.
+
+The fox SITS on an invisible seat (a tree stump that is not drawn) facing right, and puts his ukulele down beside him. Played once, not a loop, 12 frames, each frame only a small step from the one before:
+frame 1: exactly the FIRST reference picture — sitting, the ukulele in his lap;
+frame 2: he stops strumming, both paws on the ukulele;
+frame 3: he lifts the ukulele a little off his lap;
+frame 4: he turns it upright in front of him, holding it by the neck;
+frame 5: he leans a little to his right and lowers it;
+frame 6: lower, its body almost on the ground beside his feet;
+frame 7: he stands it on the ground beside his feet, the neck leaning up to the left;
+frame 8: he lets go, the ukulele stays leaning;
+frame 9: his paws come back towards his knees;
+frames 10–12: he sits exactly as in the first frame but with empty paws resting on his knees, a pleased little smile; the ukulele stays leaning, still, exactly where the SECOND reference picture shows it.
+The ukulele stays the same size the whole time, and once it is down it never moves again. His seat, hips, legs, feet and tail stay in exactly the same place and size in every frame; he never stands up. Exactly two legs and two arms.
+
+12 equal-size frames, the whole fox and the whole ukulele fully visible in every frame. Clean transparent background only — no stump, no ground, no scene, no shadow, no text, no motion lines, no borders, no extra objects, no second character.

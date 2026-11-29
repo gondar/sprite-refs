@@ -1,0 +1,20 @@
+Create a transparent-background animated GIF of the red fox from the reference picture: slim and cheeky, narrow half-closed eyes and a sly smile, long pointed snout with a black nose, cream muzzle, cheeks and chest, black lower legs and paws, a big bushy red tail with a cream tip, a red knitted scarf wound round his neck with one long end flying out behind his head. He has NO ukulele: his front paws are empty.
+Draw it in exactly the same style as the reference picture: a vintage Eastern European folk-storybook linocut print, bold irregular black ink outline, a thin cream paper rim around the whole silhouette, flat fills of vermilion red, aged cream and charcoal black, short carved hatching lines in the fur. Flat colours, no gradients, no glossy shading, no 3D.
+
+The reference picture is on the same square canvas as the animation frames, at the exact size and place the fox must have: keep that size and that ground line.
+
+A comic fright for a children's game, played once (not a loop), 12 frames, each frame only a small step from the one before (no big jump between any two frames) — a startled "eek!", funny, not scared to tears:
+frame 1: exactly the reference picture, standing calmly, paws together;
+frame 2: his eyes pop wide open;
+frame 3: his ears flatten back, mouth opens in a little gasp, his fur starts to bristle;
+frame 4: he crouches a little, knees bent, fur bristling, tail starting to puff;
+frame 5: he jumps up, feet just leaving the ground, fur on end in spiky tufts, tail puffed like a bottle brush;
+frame 6: at the top of the jump, a little back to the left, fur on end, tail puffed huge;
+frame 7: coming down, fur on end;
+frame 8: he lands on his feet on the same ground line, knees bent, fur still bristling;
+frame 9: straightening up, the fur settling;
+frame 10: almost upright, tail shrinking back;
+frames 11–12: standing calmly exactly as in the reference picture again, paws together, a sheepish little smile.
+Apart from the jump he stays in the same place and size; his feet are on the same ground line in every frame except the three frames in the air. Exactly two legs and two arms.
+
+12 equal-size frames, the whole fox fully visible in every frame, never cut off. Clean transparent background only — no ukulele, no ground, no scene, no shadow, no text, no musical notes, no motion lines, no borders, no extra objects, no second character.

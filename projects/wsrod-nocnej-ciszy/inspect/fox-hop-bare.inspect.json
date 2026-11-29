@@ -1,0 +1,138 @@
+{
+  "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/fox-hop-bare.gif",
+  "file": {
+    "bytes": 889171,
+    "signature": "GIF89a",
+    "ok": true
+  },
+  "animation": {
+    "ok": true,
+    "identical_adjacent_pairs": 0
+  },
+  "numbers": {
+    "frames": 12,
+    "width": 768,
+    "height": 768,
+    "durations_ms": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "total_ms": 960,
+    "loop": 0,
+    "loop_meaning": "forever",
+    "disposal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "has_transparency": true,
+    "transparent_frames": 12,
+    "palette_transparency_index": null,
+    "consistent_size": true
+  },
+  "metrics": {
+    "adjacent_mad": [
+      11.61,
+      19.66,
+      16.32,
+      12.12,
+      18.83,
+      18.17,
+      19.0,
+      17.32,
+      12.01,
+      17.59,
+      14.98
+    ],
+    "median_step": 17.32,
+    "max_step": 19.66,
+    "seam_mad": 26.46,
+    "seam_ratio": 1.53,
+    "changed_px_fraction": [
+      0.148,
+      0.217,
+      0.194,
+      0.146,
+      0.227,
+      0.236,
+      0.248,
+      0.224,
+      0.153,
+      0.207,
+      0.179
+    ],
+    "border_drift_max": 1.22,
+    "inner_change_max": 36.92,
+    "moving_centroids": [
+      [
+        359.5,
+        435.8
+      ],
+      [
+        353.7,
+        421.0
+      ],
+      [
+        365.5,
+        392.8
+      ],
+      [
+        375.7,
+        369.7
+      ],
+      [
+        380.6,
+        362.0
+      ],
+      [
+        383.9,
+        325.3
+      ],
+      [
+        373.6,
+        326.0
+      ],
+      [
+        378.8,
+        315.0
+      ],
+      [
+        382.4,
+        365.0
+      ],
+      [
+        393.8,
+        356.9
+      ],
+      [
+        395.5,
+        332.7
+      ],
+      [
+        401.3,
+        324.8
+      ]
+    ]
+  },
+  "warnings": [],
+  "contact_sheet": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/inspect/fox-hop-bare.contact.png"
+}

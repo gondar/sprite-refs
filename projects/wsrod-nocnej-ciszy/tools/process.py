@@ -57,14 +57,19 @@ CLIPS = {
     "fox-stand-bare": dict(static="fox", reg=("clip", "fox-stand", 0), anchor="feet", ms=160, loop=True, feet_on=True),
     "fox-tiptoe-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=110, loop=True, ground="each"),
     "fox-stand-sing-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=150, loop=True, feet_on=True),
-    "fox-fright":  dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=100, loop=False, feet_on=True,
-                        ground="each", air={2: None, 3: None, 4: None}, inbetween=json.loads(os.environ.get("FRIGHT_IB", "[]")), dissolve=[2, 5],
+    # review 2026-11-29: no cross-fade cells (they read as see-through ghosts): the put-down, the fright and the lunge
+    # regenerated at 12 frames with small steps, ends exact; the hop off the stump is a one-shot of its own, from the
+    # put-down's last cell to the tiptoe's cell 7 (where the walk starts: both feet down)
+    "fox-fright":  dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=80, loop=False, feet_on=True,
+                        ground="each", air={4: None, 5: None, 6: None},
                         ends_exact=[(0, "fox-stand-bare", (0, 0)), (-1, "fox-stand-bare", (0, 0))]),
-    "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=150, loop=False, pre_exact=True, dissolve=[1, 3],
+    "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=80, loop=False, pre_exact=True,
                         ends_exact=[(0, "fox-sit", (0, 0))]),
-    "dog-lunge":   dict(static="dog", reg=("clip", "dog-sit", 0), anchor="static", ms=100, loop=False, ground="each",
-                        air={2: None, 3: None}, dissolve=json.loads(os.environ.get("LUNGE_DS", "[1, 2, 3, 4, 5, 6]")), shift=json.loads(os.environ.get("LUNGE_SHIFT", "[[0,0],[141,0],[21,0],[-100.2,0],[-220.2,0],[-248.1,0],[-292.4,0],[-291.2,0]]")),
+    "dog-lunge":   dict(static="dog", reg=("clip", "dog-sit", 0), anchor="static", ms=80, loop=False, ground="each",
+                        air={4: None, 5: None}, shift_gif=json.loads(os.environ.get("LUNGE_SHIFT", "[0, -26, -34, -98, -169, -185, -200, -197, -223, -248, -258, -263]")),
                         ends_exact=[(0, "dog-sit", (0, 0)), (-1, "dog-bark", "last")]),
+    "fox-hop-bare": dict(static="fox", reg=("clip", "fox-tiptoe-bare", 11), anchor="feet", ms=80, loop=False, ground="each", air={6: None},
+                        ends_exact=[(0, "fox-putdown", (0, 0), "last"), (-1, "fox-tiptoe-bare", (0, 0), 7)]),
     "gil-idle":    dict(static="gil", reg="iou", anchor="static", ms=140, loop=True, out=.1, main_only=True),
     "gil-fly":     dict(static="gil", reg=("clip", "gil-idle", 0), anchor="static", ms=70, loop=True, out=.1, main_only=True),
     "hen-idle":    dict(static="hen", reg="iou", anchor="static", ms=160, loop=True, out=.25),
@@ -309,10 +314,12 @@ def main(names):
             dy += sib_bottom - my_bottom; DY = [dy] * len(frames)
             how += ", feet put on %s's ground line (%+.1f static px)" % (reg[1], sib_bottom - my_bottom)
         # round 3: per-frame shifts (the lunge's travel) and every cell on the ground line (ground="each")
-        if cfg.get("shift") or cfg.get("ground") == "each":
+        if cfg.get("shift") or cfg.get("shift_gif") or cfg.get("ground") == "each":
             DX = list(DX); DY = list(DY)
             for i, (sx_, sy_) in enumerate(cfg.get("shift") or []):
                 DX[i] += sx_; DY[i] += sy_
+            for i, sg in enumerate(cfg.get("shift_gif") or []):   # GIF px (cell-left = toward the face) → static px
+                DX[i] += sg * S[i]
             if cfg.get("ground") == "each":
                 sibn = reg[1]; sib = results[sibn]; f0m = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")))[..., 3] > 127
                 line = sib["cellOrigin"][1] + (np.nonzero(f0m.any(1))[0].max() + .5) / sib["outScale"]
@@ -328,10 +335,14 @@ def main(names):
         ENDS = []
         if cfg.get("pre_exact"):   # an extra first cell: the neighbour's own frame, BEFORE the GIF's frame 0 (kept)
             built = [built[0]] + built; frames = [frames[0]] + frames; S = [S[0]] + list(S); DX = [DX[0]] + list(DX); DY = [DY[0]] + list(DY)
-        for k, sibn, sh in cfg.get("ends_exact") or []:
+        def sib_frame(sibn, fi):   # a neighbour strip's cell: its frame_000 by default, "last", or an index
+            fs = sorted(f for f in os.listdir(os.path.join(HERE, "frames", sibn)) if f.startswith("frame_"))
+            return os.path.join(HERE, "frames", sibn, fs[-1] if fi == "last" else fs[fi or 0])
+        for e in cfg.get("ends_exact") or []:
+            k, sibn, sh = e[:3]; fi = e[3] if len(e) > 3 else 0
             k = k % len(built)
             if sh == "last": sh = (DX[k] - DX[0], 0.0) if isinstance(DX, list) else (0.0, 0.0)
-            ENDS.append((k, sibn, sh))
+            ENDS.append((k, sibn, sh, fi))
         # place into static-cell space
         if dx is None:
             # pose not in the static art: put the feet on the static's feet anchor
@@ -359,9 +370,9 @@ def main(names):
                 cv = np.zeros((H, W, 4), np.uint8); ox, oy = int(sib["cellOrigin"][0]) + offx, int(sib["cellOrigin"][1]) + offy
                 cv[oy:oy + big.shape[0], ox:ox + big.shape[1]] = big
                 placed[k] = cv
-        for k, sibn, sh in ENDS:   # round 3: the end cells are the neighbours' own frames (+ a shift), placed by cellOrigin
+        for k, sibn, sh, fi in ENDS:   # round 3: the end cells are the neighbours' own frames (+ a shift), placed by cellOrigin
             sib = results[sibn]; so = sib["outScale"]
-            f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")).convert("RGBA"))
+            f0 = np.array(Image.open(sib_frame(sibn, fi)).convert("RGBA"))
             big = resize_rgba(f0, (round(f0.shape[1] / so), round(f0.shape[0] / so)))
             cv = np.zeros((H, W, 4), np.uint8); ox, oy = int(round(sib["cellOrigin"][0] + sh[0])) + offx, int(round(sib["cellOrigin"][1] + sh[1])) + offy
             cv[oy:oy + big.shape[0], ox:ox + big.shape[1]] = big
@@ -391,8 +402,8 @@ def main(names):
                 outs[k] = cell
         if ENDS:   # keep the first end cell's origin on whole output px, then paste every end cell 1:1
             pass
-        for k, sibn, sh in ENDS:
-            o = results[sibn]["cellOrigin"]; f0 = np.array(Image.open(os.path.join(HERE, "frames", sibn, "frame_000.png")).convert("RGBA"))
+        for k, sibn, sh, fi in ENDS:
+            o = results[sibn]["cellOrigin"]; f0 = np.array(Image.open(sib_frame(sibn, fi)).convert("RGBA"))
             px, py = round((o[0] + sh[0] - (x0 - offx)) * OUT), round((o[1] + sh[1] - (y0 - offy)) * OUT)
             cell = np.zeros((oh, ow, 4), np.uint8)
             ys0, xs0 = max(0, py), max(0, px); ys1, xs1 = min(oh, py + f0.shape[0]), min(ow, px + f0.shape[1])
@@ -475,7 +486,7 @@ def main(names):
         results[name] = dict(static=cfg["static"], scale=s, registration=how, offset=[DX, DY] if isinstance(dx, list) else [dx, dy], cellOrigin=[x0 - offx, y0 - offy],
                              staticCell=[sim.shape[1], sim.shape[0]], outScale=OUT, anchors=anchors, featureArea=fa,
                              frameSize=[ow, oh], check=check,
-                             travelStatic=[float(DX[-1] - DX[0]), 0.0] if isinstance(DX, list) and cfg.get("shift") else None)
+                             travelStatic=[float(DX[-1] - DX[0]), 0.0] if isinstance(DX, list) and (cfg.get("shift") or cfg.get("shift_gif")) else None)
         print(name, "scale %.4f" % float(np.median(S)), how, "out", (ow, oh), "anchors", anchors)
         print("   ", json.dumps({k: check[k] for k in ("sizeDrift", "feetSpreadPx", "seam", "edgeFringe", "rim")}))
         json.dump(results, open(os.path.join(HERE, "process-results.json"), "w"), indent=1, default=float)

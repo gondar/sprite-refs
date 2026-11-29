@@ -1,7 +1,7 @@
 {
   "path": "/home/user/sprite-refs/projects/wsrod-nocnej-ciszy/gifs/dog-lunge.gif",
   "file": {
-    "bytes": 1282695,
+    "bytes": 1501926,
     "signature": "GIF89a",
     "ok": true
   },
@@ -10,20 +10,24 @@
     "identical_adjacent_pairs": 0
   },
   "numbers": {
-    "frames": 8,
-    "width": 960,
-    "height": 960,
+    "frames": 12,
+    "width": 768,
+    "height": 768,
     "durations_ms": [
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
     ],
-    "total_ms": 800,
+    "total_ms": 960,
     "loop": 0,
     "loop_meaning": "forever",
     "disposal": [
@@ -34,70 +38,98 @@
       2,
       2,
       2,
+      2,
+      2,
+      2,
+      2,
       2
     ],
     "has_transparency": true,
-    "transparent_frames": 8,
+    "transparent_frames": 12,
     "palette_transparency_index": null,
     "consistent_size": true
   },
   "metrics": {
     "adjacent_mad": [
-      52.68,
-      40.96,
-      33.77,
-      37.29,
-      43.85,
-      39.65,
-      3.97
+      24.42,
+      26.37,
+      27.78,
+      29.12,
+      27.46,
+      29.09,
+      26.3,
+      23.12,
+      29.9,
+      21.36,
+      18.66
     ],
-    "median_step": 39.65,
-    "max_step": 52.68,
-    "seam_mad": 18.73,
-    "seam_ratio": 0.47,
+    "median_step": 26.37,
+    "max_step": 29.9,
+    "seam_mad": 26.3,
+    "seam_ratio": 1.0,
     "changed_px_fraction": [
-      0.322,
-      0.258,
-      0.214,
-      0.235,
-      0.274,
-      0.243,
-      0.033
+      0.161,
+      0.173,
+      0.181,
+      0.189,
+      0.18,
+      0.188,
+      0.173,
+      0.154,
+      0.194,
+      0.145,
+      0.127
     ],
-    "border_drift_max": 1.62,
-    "inner_change_max": 69.97,
+    "border_drift_max": 2.44,
+    "inner_change_max": 46.15,
     "moving_centroids": [
       [
-        485.5,
-        519.2
+        362.5,
+        422.9
       ],
       [
-        473.0,
-        522.2
+        362.7,
+        441.6
       ],
       [
-        488.9,
-        512.9
+        360.7,
+        469.2
       ],
       [
-        454.5,
-        518.8
+        358.6,
+        451.8
       ],
       [
-        463.3,
-        522.3
+        331.6,
+        416.0
       ],
       [
-        489.4,
-        550.5
+        332.1,
+        378.5
       ],
       [
-        494.2,
-        504.0
+        327.6,
+        425.2
       ],
       [
-        493.4,
-        504.6
+        311.1,
+        453.2
+      ],
+      [
+        325.9,
+        469.9
+      ],
+      [
+        353.3,
+        467.7
+      ],
+      [
+        344.1,
+        452.9
+      ],
+      [
+        346.3,
+        445.5
       ]
     ]
   },

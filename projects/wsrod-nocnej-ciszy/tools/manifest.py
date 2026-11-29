@@ -17,7 +17,7 @@ STATES = {   # state key (WNC_STAGE: "<who>.<state>") -> clip; the page draws do
 # standing state is the bare-pawed fox; the put-down, the fright, the dog's lunge, the bullfinch, the ukulele prop
 STATES.update({
     "fox.putdown": "fox-putdown", "fox.bare": "fox-putdown",
-    "fox.hop": "fox-stand-bare", "fox.tiptoe": "fox-tiptoe-bare", "fox.stand": "fox-stand-bare", "fox.charmed": "fox-stand-bare",
+    "fox.hop": "fox-hop-bare", "fox.tiptoe": "fox-tiptoe-bare", "fox.stand": "fox-stand-bare", "fox.charmed": "fox-stand-bare",
     "fox.fright": "fox-fright", "fox.stand-sing": "fox-stand-sing-bare",
     "dog.lunge": "dog-lunge", "dog.turn": "dog-sit",
     "gil.perch": "gil-idle", "gil.sing": "gil-idle", "gil.fly": "gil-fly",
@@ -30,10 +30,11 @@ POSE = {"fox-sit": "static pose (fox.webp)", "fox-sing": "static pose (fox-sing.
         "fox-stand-sing": "fox-stand's pose (frame 0 registered on fox-stand's frame 0)", "fox-stand-bare": "fox-stand's pose without the ukulele: paws together at his chest (registered on fox-stand's frame 0)",
         "fox-tiptoe-bare": "sneaking tiptoe without the ukulele, paws raised (registered on fox-stand-bare's frame 0, every cell on its ground line)",
         "fox-stand-sing-bare": "fox-stand-bare's pose (frame 0 registered on fox-stand-bare's frame 0)",
-        "fox-fright": "one-shot, 10 cells: cell 0 and the last = fox-stand-bare's frame 0; cells 2 and 6 half-way cross-fades (the take-off and the landing, smear cells)",
-        "fox-putdown": "one-shot, 11 cells: cell 0 = fox-sit's frame 0, then two half-way cross-fade cells (1, 4) and the GIF's 8 frames; the last cell is the seated fox without his ukulele, which leans on the stump",
-        "dog-lunge": "one-shot, 14 cells: cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); the GIF's cells on the ground line except the two in the air, a half-way cross-fade (a smear cell) before each of them",
+        "fox-fright": "one-shot, 12 cells (12-frame GIF, review 2026-11-29: no cross-fade cells): the first and the last are fox-stand-bare's frame 0",
+        "fox-putdown": "one-shot, 13 cells: cell 0 = fox-sit's frame 0, then the 12-frame GIF (no cross-fade cells); the last cell is the seated fox without his ukulele, which leans on the stump",
+        "dog-lunge": "one-shot, 12 cells (12-frame GIF): cell 0 = dog-sit's frame 0, the last = dog-bark's frame 0 moved by the lunge (travelU, toward the face's side); each cell placed so the hind paws stay put as he pushes off and the front paws as he lands; on the ground line except the two in the air",
         "gil-idle": "static pose (gil.webp, made from this GIF's frame 0)", "gil-fly": "flying on the spot, the body registered on gil-idle's frame 0",
+        "fox-hop-bare": "one-shot, 12 cells: cell 0 = fox-putdown's last cell (seated, paws free), the last = fox-tiptoe-bare's cell 7 (where the walk starts); stands up, crouches, hops, lands — on the spot, the page carries him (eased) to the left of the stump",
         "uke-on-stump": "the ukulele alone, cut from fox-putdown's last cell: the same cell and anchors, so it lands on the same pixels",
         "hen-idle": "static pose", "duck-idle": "static pose", "rabbit-idle": "static pose"}
 MOVE = {"fox-sit": "strums twice, small head nod, scarf end and tail tip sway", "fox-sing": "sings (mouth open/half-open), head sway, strums",
@@ -47,11 +48,11 @@ MOVE = {"fox-sit": "strums twice, small head nod, scarf end and tail tip sway", 
         "fox-fright": "startles: eyes wide, jumps up and back with his fur on end and his tail puffed, lands, settles",
         "fox-putdown": "lifts the ukulele off his lap, lowers it by the neck and stands it on the ground leaning on the stump, lets go, rests his paws on his knees",
         "dog-lunge": "crouches, springs forward, front paws out, lands and sits up with a woof", "gil-idle": "fluffs, tilts his head, chirps, blinks",
-        "gil-fly": "flaps on the spot (the page moves him)", "uke-on-stump": "still",
+        "gil-fly": "flaps on the spot (the page moves him)", "fox-hop-bare": "stands up off the stump, crouches, hops and lands on tiptoe", "uke-on-stump": "still",
         "hen-idle": "blink, head bob", "duck-idle": "blink, head bob", "rabbit-idle": "blink, small ear twitch"}
 ONLY = sys.argv[1:]
-REST = {"dog-wake": -1, "fox-putdown": -1, "dog-lunge": -1}   # reduced motion holds the end of the wake (its last cell, dog-sit f0): the dog awake and sitting
-LOOP = {"dog-wake": False, "fox-putdown": False, "fox-fright": False, "dog-lunge": False, "uke-on-stump": False}
+REST = {"dog-wake": -1, "fox-putdown": -1, "dog-lunge": -1, "fox-hop-bare": -1}   # reduced motion holds the end of the wake (its last cell, dog-sit f0): the dog awake and sitting
+LOOP = {"dog-wake": False, "fox-hop-bare": False, "fox-putdown": False, "fox-fright": False, "dog-lunge": False, "uke-on-stump": False}
 clips = {}
 for c, r in R.items():
     if ONLY and c not in ONLY: continue
