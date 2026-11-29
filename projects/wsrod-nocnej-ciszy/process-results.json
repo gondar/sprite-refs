@@ -1957,7 +1957,7 @@
    1.2289790024033387,
    1.2049999999999987
   ],
-  "registration": "combined: fox-standup-bare fox-hop-c2:7-12 --shift=15:5.0,16:7.3",
+  "registration": "combined: fox-standup-bare fox-hop-c2:7-12 --shift=7:4.7,8:8.0,9:8.0,10:10.3,11:6.7,12:6.3,13:5.9,14:5.4,15:5.0,16:7.3",
   "offset": [
    [
     -261.0548026736403,
