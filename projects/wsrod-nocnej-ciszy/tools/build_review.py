@@ -22,10 +22,10 @@ PL = {
  "fox-tiptoe-bare": ("skrada się na palcach z łapkami w górze, dwa kroki na pętlę; łapa na ziemi cofa się pod nim, a gra przesuwa go dokładnie o tyle, więc stopa stoi w miejscu", "bez ukulele, każda klatka stopami na linii śniegu"),
  "fox-stand-sing-bare": ("śpiewa na stojąco: zamyka oczy, otwiera pyszczek, rozkłada łapy i składa je z powrotem", "poza stojącego lisa bez ukulele"),
  "fox-fright": ("płoszy się: wytrzeszcza oczy, przysiada, podskakuje z sierścią dęba i ogonem jak szczotka, ląduje, uspokaja się", "jednorazowa, 12 klatek narysowanych (bez przenikania); pierwsza i ostatnia to klatka 1 stojącego lisa"),
- "fox-putdown": ("przestaje brzdąkać, unosi ukulele, opuszcza je za gryf i stawia oparte o pień, puszcza, kładzie łapy na kolanach", "jednorazowa, 13 komórek: pierwsza to klatka 1 siedzącego lisa, potem 12 klatek narysowanych"),
+ "fox-putdown": ("przestaje brzdąkać, zgarnia ogon i łapy, unosi ukulele, opuszcza je za gryf i stawia oparte o pień, puszcza, kładzie łapy na kolanach", "jednorazowa, 12 klatek narysowanych od pozy siedzącego lisa (fox-sit)"),
  "uke-on-stump": ("leży (nie rusza się)", "wycięte z ostatniej komórki odkładania: te same piksele, w tym samym miejscu"),
  "dog-lunge": ("przysiada, odbija się, leci z łapami do przodu, ląduje i siada ze szczeknięciem", "jednorazowa, 12 klatek narysowanych: pierwsza to klatka 1 siedzącego psa, ostatnia to klatka 1 szczekającego, przesunięta o długość skoku; tylne łapy stoją przy odbiciu, przednie przy lądowaniu; w grze odbity, w stronę lisa"),
- "fox-hop-bare": ("wstaje z pnia, przysiada, podskakuje i ląduje na palcach; gra przenosi go łagodnie na lewo od pnia", "jednorazowa, 12 komórek: pierwsza to ostatnia klatka odkładania, ostatnia to klatka 8 chodu (tam zaczyna się chód)"),
+ "fox-hop-bare": ("powoli wstaje na pniu (pochyla się, opiera łapy, podnosi biodra), przysiada, zeskakuje za pień i ląduje na palcach; gra przenosi go tylko w locie", "jednorazowa, 18 komórek: 12 klatek wstawania + 6 klatek skoku; pierwsza to siedzący lis bez ukulele, ostatnia to klatka 8 chodu"),
  "gil-idle": ("puszy się, przechyla główkę, ćwierka, mruga", "nowa postać: gil (ta sama technika co kura)"),
  "gil-fly": ("macha skrzydłami w miejscu; po niebie prowadzi go gra", "tułów na klatce 1 siedzącego gila"),
 }
@@ -34,7 +34,7 @@ for k, (m, p) in PL.items():
     man["clips"][k]["motion"], man["clips"][k]["pose"] = m, p
 missing = {
  "Pozostałe stany": "pies: przechyla głowę, uszy, merdanie, opada, kładzie się, ziewa, śpiewa, obrót do lisa (papierowe odbicie z kodu); lis: stroi, zachwyt; kura wygląda z kurnika, kaczka idzie, królik uszy i serce, śpiew kury, kaczki, królika i gila. Zostają animacje najbliższe z ruchem z kodu.",
- "Po przeglądzie rundy 3": "komórki przenikania usunięte (odkładanie, płoszenie, skok psa narysowane od nowa po 12 klatek), skok z pnia to osobna animacja, tylna łapa w klatce 8 chodu poprawiona ręcznie, stopy na uderzeniu, ścieżka za pniem niżej. Lądowanie gila to wciąż krótkie przenikanie z lotu w siedzenie.",
+ "Po przeglądzie rundy 3": "komórki przenikania usunięte (odkładanie, płoszenie, skok psa narysowane od nowa po 12 klatek), skok z pnia to osobna animacja, tylna łapa w klatce 8 chodu poprawiona ręcznie, stopy na uderzeniu, ścieżka za pniem niżej. Drugi przegląd: wstawanie rozpisane na 12 klatek, lis skrada się wzdłuż płotu za pniem i za psem (pies leży trochę bliżej), staje na obu łapach i od razu stoi, pies skacze płynnie, szczeknięcie od początku, gil ląduje ze złożonymi skrzydłami.",
 }
 foot = (f"Zrobione narzędziem generate-game-gifs (gpt-image-2.6-flare, GIF przez APIYI, wysoka jakość, zatwierdzony rysunek jako wzór): "
         f"{len(man['clips'])} animacji z {sum(1 for j in jobs if j.get('state') == 'ok')} udanych zamówień (27 listopada: budzenie psa i śpiew lisa; 28 listopada, runda 3: lis bez ukulele – stoi, skrada się, śpiewa –, odkładanie ukulele (z drugiej próby), płoszenie, skok psa, gil siedzący i w locie; ukulele na pniu wycięte z odkładania), koszt szacunkowy ${cost:.2f}. Obwódka z papieru odtworzona w tej samej szerokości co na stillkach. "
