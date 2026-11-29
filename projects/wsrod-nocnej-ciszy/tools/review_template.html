@@ -74,10 +74,17 @@ code { font-family: var(--mono); font-size: .85em; }
 
 <div class="wrap">
   <section class="lede">
-    <span class="status">W grze · 27 listopada doszły dwie: pies się budzi, lis śpiewa na stojąco</span>
+    <span class="status">W grze · 28 listopada, runda 3: ukulele na pniu, lis skrada się za pniem i za psem, pies skacze i szczeka na lisa, lis się płoszy, gil, mruczący pies, spadająca gwiazda</span>
     <h1>Wśród nocnej ciszy: animacje postaci</h1>
     <p>Lis i pies ruszają się z <b>zatwierdzonych rysunków</b>: każda animacja powstała z obrazka postaci jako wzoru, a potem została ustawiona na <b>dokładnie tę samą wielkość i ten sam punkt</b> co obecny stillek, więc przy podmianie nic nie skacze. Ruchy są proste i zapętlone: pierwsza klatka = ostatnia. Wyjątek to budzenie psa: gra raz, od pierwszej klatki śpiącego psa do pierwszej klatki siedzącego, więc nic nie przeskakuje ani na wejściu, ani na wyjściu.</p>
-    <p>Na górze cała scena tak, jak zobaczy ją telefon (844 × 390). Niżej każda animacja osobno, na kawałku wioski, obok stillka, który zastępuje. Przełącznik „Obecne stillki” pokazuje grę dzisiaj.</p>
+    <p>Na górze cała scena tak, jak zobaczy ją telefon (844 × 390). Niżej <b>prawdziwa gra</b> przewijana po nowych scenach (runda 3), potem każda animacja osobno, na kawałku wioski, obok stillka, który zastępuje. Przełącznik „Obecne stillki” pokazuje, co gra rysuje, gdy animacja się nie wczyta.</p>
+  </section>
+
+  <section class="stage-sec" aria-labelledby="h-game">
+    <h2 id="h-game">Nowe sceny w prawdziwej grze</h2>
+    <div class="row" id="moments" role="group" aria-label="Scena z gry"></div>
+    <div class="phone"><iframe id="game" title="Gra Wśród nocnej ciszy" width="844" height="390" style="border:0;display:block;width:844px;height:390px;transform-origin:0 0"></iframe></div>
+    <p class="phone-note" id="game-note"></p>
   </section>
 
   <section class="stage-sec" aria-labelledby="h-stage">
@@ -119,13 +126,15 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* the page's own numbers (wsrod-nocnej-ciszy.html: CELL, FOX_FEET, PLACE, LOOK) */
 const CELL = { fox: [675, 330, 690, 120], "fox-sing": [675, 330, 690, 120], dog: [804, 296, 978, 100], hen: [755, 390, 974, 60],
-  duck: [726, 413, 971, 60], rabbit: [619, 302, 974, 55], "coop-closed": [1120, 560, 979, 96], "coop-open": [1120, 560, 979, 96], lantern: [615, 317, 966, 44] };
+  duck: [726, 413, 971, 60], rabbit: [619, 302, 974, 55], "coop-closed": [1120, 560, 979, 96], "coop-open": [1120, 560, 979, 96], lantern: [615, 317, 966, 44],
+  gil: [983, 401, 991, 22] };
 const FOX_FEET = [234, 978];
 const PLACE = { stump: [355, 1228], lantern: [600, 1295], dog: [800, 1299], coop: [1791, 1180],
-  foxPath: [[321, 1302], [960, 1302], [1150, 1212], [1250, 1206]], henDoor: [1585, 1188], duckDoor: [1500, 1200], rabbitByFoxCoop: [1130, 1215], rabbitByFoxStump: [470, 1299] };
+  foxPath: [[150, 1270], [300, 1262], [600, 1256], [830, 1238], [1150, 1220]], foxEnd: [1218, 1218], henDoor: [1585, 1188], duckDoor: [1500, 1200], rabbitByFoxCoop: [1345, 1212], rabbitByFoxStump: [470, 1299], gilPerch: [600, 1172] };
 const LOOK = { "fox.sit": { img: "fox" }, "fox.sing": { img: "fox-sing" }, "fox.tiptoe": { img: "fox" }, "fox.stand": { img: "fox" },
   "dog.home": { img: "dog" }, "dog.sleep": { img: "dog", sx: 1.12, sy: .66, rot: .1, prop: "zzz" }, "dog.bark": { img: "dog", lift: 8, prop: "bang" },
-  "hen.door": { img: "hen" }, "duck.door": { img: "duck" }, "rabbit.byfox": { img: "rabbit" } };
+  "hen.door": { img: "hen" }, "duck.door": { img: "duck" }, "rabbit.byfox": { img: "rabbit" },
+  "fox.putdown": { img: "fox" }, "fox.fright": { img: "fox", lift: 10, rot: -.08 }, "dog.lunge": { img: "dog", lift: 6 }, "gil.perch": { img: "gil" }, "gil.fly": { img: "gil" }, "prop.uke": { img: "none" } };
 
 const U = 844 / 2400, PLATE_TOP = 390 - 1350 * U;   // plate px -> layout units (phone: the plate anchored to the stage bottom)
 const PX = p => [p[0] * U, p[1] * U + PLATE_TOP];
@@ -133,7 +142,7 @@ const PX = p => [p[0] * U, p[1] * U + PLATE_TOP];
 const IM = {};
 function img(src) { if (!IM[src]) { const i = new Image(); i.src = src; IM[src] = i; } return IM[src]; }
 const ready = i => i && i.complete && i.naturalWidth > 0;
-["scene-night", "fox", "fox-sing", "dog", "hen", "duck", "rabbit", "coop-closed", "coop-open", "lantern"].forEach(n => img(ART + n + ".webp"));
+["scene-night", "fox", "fox-sing", "dog", "hen", "duck", "rabbit", "coop-closed", "coop-open", "lantern", "gil"].forEach(n => img(ART + n + ".webp"));
 Object.values(DATA.clips).forEach(c => img(ART + c.img));
 
 /* a loop plays round; a one-shot (loop false: the dog waking) plays through, holds its last frame, then starts again */
@@ -192,7 +201,7 @@ const SCENES = [
   { id: "l1", name: "Lis gra, pies słucha", fox: "fox.sit", dog: "dog.home", note: "Poziom 1: lis na pniu brzdąka, pies siedzi i macha ogonem." },
   { id: "sing", name: "Lis śpiewa", fox: "fox.sing", dog: "dog.home", note: "Melodia zespołu: lis śpiewa (otwiera pyszczek), dalej gra." },
   { id: "sleep", name: "Pies śpi", fox: "fox.sit", dog: "dog.sleep", note: "Poziom 7–8: pies leży i oddycha. Dzisiaj to spłaszczony siedzący pies z „zzz” rysowanym w kodzie." },
-  { id: "tiptoe", name: "Lis skrada się do kurnika", fox: "fox.tiptoe", walk: true, dog: "dog.sleep", note: "Poziom 8: lis idzie na palcach po ścieżce strony (16 taktów skrócone tu do 8 s), potem staje przy kurniku. Dzisiaj sunie siedzący lis." },
+  { id: "tiptoe", name: "Lis skrada się (bez zasłaniania)", fox: "fox.tiptoe", walk: true, dog: "dog.sleep", note: "Uproszczony podgląd chodu bez ukulele (bez pnia i psa z przodu). Prawdziwy przejazd za pniem i za psem: sekcja „Nowe sceny w prawdziwej grze”." },
   { id: "coop", name: "Lis przy kurniku", fox: "fox.stand", foxAt: 1, dog: "dog.sleep", coop: "coop-open", hen: true, duck: true, note: "Poziom 9: lis stoi przy kurniku, kura i kaczka w drzwiach." },
   { id: "bark", name: "Pies szczeka", fox: "fox.stand", foxAt: 1, dog: "dog.bark", coop: "coop-open", hen: true, duck: true, note: "Poziom 13, takt 15: pies szczeka dwa razy." },
   { id: "wake", name: "Pies się budzi", fox: "fox.stand-sing", foxAt: 1, dog: "dog.wake", coop: "coop-open", hen: true, duck: true, note: "Poziom 13, takt 15, pierwsza ćwierćnuta: pies otwiera oczy, podnosi łeb i siada (w grze to jedno uderzenie, tu z przerwą na końcu). Lis przy kurniku śpiewa na stojąco." },
@@ -217,8 +226,8 @@ function drawStage(t) {
   if (s.walk) {
     const f = ((t % 9) / 8);   // 8 s along the path, 1 s standing
     if (f < 1) { const p = PX(pathAt(PLACE.foxPath, f)); drawFig(sg, "fox.tiptoe", p[0], p[1], t, still, { feet: true }); }
-    else { const p = PX(PLACE.foxPath[3]); drawFig(sg, "fox.stand", p[0], p[1], t, still, { feet: true }); }
-  } else if (s.foxAt) { const p = PX(PLACE.foxPath[3]); drawFig(sg, s.fox, p[0], p[1], t, still, { feet: true }); }
+    else { const p = PX(PLACE.foxEnd); drawFig(sg, "fox.stand", p[0], p[1], t, still, { feet: true }); }
+  } else if (s.foxAt) { const p = PX(PLACE.foxEnd); drawFig(sg, s.fox, p[0], p[1], t, still, { feet: true }); }
   else { const p = PX(PLACE.stump); drawFig(sg, s.fox, p[0], p[1], t, still); }
   /* in the game the notation panel covers the sky down to plate y≈747 (art.json phoneVisibleFromY) */
   const top = PX([0, 747])[1];
@@ -242,13 +251,19 @@ if (REDUCED) { playing.forced = false; }
 const CARDS = [
   { clip: "fox-sit", state: "fox.sit", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true },
   { clip: "fox-sing", state: "fox.sing", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true },
-  { clip: "fox-tiptoe", state: "fox.tiptoe", place: [960, 1302], feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "dziś: siedzący lis przesuwany po ścieżce" },
-  { clip: "fox-stand", state: "fox.stand", place: PLACE.foxPath[3], feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "dziś: siedzący lis na stopach" },
-  { clip: "fox-stand-sing", state: "fox.stand", place: PLACE.foxPath[3], feet: true, crop: [-90, -140, 180, 150], plate: true, before: true, stillNote: "stojący lis z nutką z kodu" },
+  { clip: "fox-putdown", state: "fox.putdown", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true, oneShot: true, stillNote: "bez animacji: siedzący lis" },
+  { clip: "uke-on-stump", state: "prop.uke", place: PLACE.stump, crop: [-80, -125, 175, 145], plate: true, stillNote: "bez animacji: brak ukulele" },
+  { clip: "fox-tiptoe-bare", state: "fox.tiptoe", place: [600, 1256], feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },
+  { clip: "fox-stand-bare", state: "fox.stand", place: PLACE.foxEnd, feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },
+  { clip: "fox-stand-sing-bare", state: "fox.stand", place: PLACE.foxEnd, feet: true, crop: [-90, -140, 180, 150], plate: true, stillNote: "bez animacji: siedzący lis na stopach" },
+  { clip: "fox-fright", state: "fox.fright", place: PLACE.foxEnd, feet: true, crop: [-90, -140, 180, 150], plate: true, oneShot: true, stillNote: "bez animacji: podskok z kodu" },
   { clip: "dog-sit", state: "dog.home", place: PLACE.dog, crop: [-70, -115, 165, 125], plate: true },
   { clip: "dog-sleep", state: "dog.sleep", place: PLACE.dog, crop: [-70, -115, 165, 125], plate: true, stillNote: "dziś: spłaszczony pies + „zzz” z kodu" },
   { clip: "dog-bark", state: "dog.bark", place: PLACE.dog, crop: [-70, -115, 165, 125], plate: true, stillNote: "dziś: podskok + „!” z kodu" },
   { clip: "dog-wake", state: "dog.home", place: PLACE.dog, crop: [-70, -115, 165, 125], plate: true, oneShot: true, before: true, stillNote: "śpiący pies przenikał w siedzącego (kod)" },
+  { clip: "dog-lunge", state: "dog.lunge", place: PLACE.dog, crop: [-70, -115, 200, 125], plate: true, oneShot: true, flip: true, stillNote: "bez animacji: podskok z kodu (w grze odbity, w stronę lisa)" },
+  { clip: "gil-idle", state: "gil.perch", place: PLACE.gilPerch, crop: [-30, -40, 60, 50], plate: true, stillNote: "gil.webp" },
+  { clip: "gil-fly", state: "gil.fly", place: PLACE.gilPerch, crop: [-30, -40, 60, 50], plate: true, stillNote: "gil.webp" },
   { clip: "hen-idle", state: "hen.door", place: PLACE.henDoor, crop: [-55, -80, 110, 92], plate: true },
   { clip: "duck-idle", state: "duck.door", place: PLACE.duckDoor, crop: [-55, -80, 110, 92], plate: true },
   { clip: "rabbit-idle", state: "rabbit.byfox", place: PLACE.rabbitByFoxStump, crop: [-55, -80, 110, 92], plate: true },
@@ -299,12 +314,45 @@ function drawCard(v, t) {
     const g = cv.getContext("2d"), s = cv.width / w;
     g.setTransform(s, 0, 0, s, 0, 0); g.clearRect(0, 0, w, h);
     g.translate(-(p[0] + dx), -(p[1] + dy)); drawPlate(g);
-    if (isStill) drawFig(g, v.cd.state, p[0], p[1], t, true, { feet: v.cd.feet });
+    if (isStill) drawFig(g, v.cd.state, p[0], p[1], t, true, { feet: v.cd.feet, flip: v.cd.flip });
     else {
       const A = v.c.anchors[v.cd.feet ? "feet" : v.c.anchorKind], im = IM[ART + v.c.img];
-      if (ready(im)) g.drawImage(im, f * v.c.frameWidth, 0, v.c.frameWidth, v.c.frameHeight, p[0] - A[0] / v.c.pxPerU, p[1] - A[1] / v.c.pxPerU, v.c.frameWidth / v.c.pxPerU, v.c.frameHeight / v.c.pxPerU);
+      if (ready(im)) { g.save(); g.translate(p[0], p[1]); if (v.cd.flip) g.scale(-1, 1); g.drawImage(im, f * v.c.frameWidth, 0, v.c.frameWidth, v.c.frameHeight, -A[0] / v.c.pxPerU, -A[1] / v.c.pxPerU, v.c.frameWidth / v.c.pxPerU, v.c.frameHeight / v.c.pxPerU); g.restore(); }
     }
   });
+}
+
+/* ---- the real game, seeked along the take's own clock (the page's __wnc.seek: paused, a seek draws exactly that beat) ---- */
+const GAME = ART.replace(/art\/wsrod-nocnej-ciszy\/$/, "wsrod-nocnej-ciszy.html");
+const MOMENTS = [
+  { name: "Ukulele zostaje na pniu", lv: "tac-pana", b0: 59.5, b1: 65, bpm: 50, note: "Poziom 8, koniec pierwszego refrenu: lis odkłada ukulele i opiera je o pień, chwilę siedzi z pustymi łapami, potem zeskakuje do tyłu, za pień." },
+  { name: "Za pniem, latarnią i psem", lv: "tac-pana", b0: 63.5, b1: 82, bpm: 60, note: "Poziom 8, drugi refren: lis idzie na palcach ZA pniem, za latarnią i za śpiącym psem (oni go zasłaniają), zamiera za psem na trzy uderzenia, potem idzie do kurnika. Krok na każde uderzenie, łapa na śniegu stoi w miejscu." },
+  { name: "Pies skacze, lis się płoszy", lv: "cala-koleda-palce", b0: 87.5, b1: 96, bpm: 45, note: "Poziom 13, takt 15: pies budzi się przodem do pnia (ukulele jest, lisa nie ma), odwraca się do lisa, skacze w jego stronę i szczeka. Lisowi staje sierść dęba. Potem lis śpiewa psu, w takcie 16 śpiewają wszyscy (lis bez ukulele)." },
+  { name: "Gil przylatuje", lv: "czym-predzej", b0: "T-1", b1: "T+3", bpm: 50, note: "Poziom 6, nagroda: gil przylatuje i siada na latarni. Zostaje tam na kolejnych poziomach." },
+  { name: "Pies mruczy przez sen", lv: "przywitac-pana", b0: 0, b1: 12, bpm: 60, note: "Poziomy 8–12: śpiący pies mruczy kolędę, nad nosem wylatuje nutka na początku taktu." },
+  { name: "Spadająca gwiazda", lv: "zwrotka-i-refren", b0: "T-1", b1: "T+3", bpm: 50, note: "Poziom 12, nagroda: zapala się gwiazda na kościele i przelatuje spadająca gwiazda." },
+];
+const gameEl = document.getElementById("game"), momentsEl = document.getElementById("moments");
+let mom = null, momT0 = 0, gameOk = false;
+function fitGame() { const w = gameEl.parentElement.clientWidth || 844, k = Math.min(1, w / 844); gameEl.style.transform = `scale(${k})`; gameEl.parentElement.style.height = (390 * k) + "px"; }
+addEventListener("resize", fitGame); fitGame();
+function pickMoment(m, b) {
+  mom = m; momT0 = performance.now(); gameOk = false;
+  momentsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("game-note").textContent = m.note;
+  gameEl.onload = () => { try { const d = gameEl.contentDocument; const st = d.createElement("style"); st.textContent = "#startHint{display:none!important}"; d.head.appendChild(st); } catch (e) { /* another origin: the start button stays */ } };
+  gameEl.src = GAME + "#/lv/" + m.lv;
+}
+MOMENTS.forEach((m, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = m.name; b.onclick = () => pickMoment(m, b); momentsEl.appendChild(b); if (!i) pickMoment(m, b); });
+function driveGame(now) {
+  if (!mom) return;
+  let w; try { w = gameEl.contentWindow; } catch (e) { return; }
+  if (!w || !w.__wnc || !w.__wnc.clipsSettled || !w.__wnc.clipsSettled() || !w.__wnc.S.tl) return;
+  if (!gameOk) { gameOk = true; momT0 = now; }
+  const T = w.__wnc.S.tl.total, at = (v) => typeof v === "string" ? T + +v.slice(1) : v, b0 = at(mom.b0), b1 = at(mom.b1);
+  const span = b1 - b0, hold = 1.5, len = span * 60 / mom.bpm + hold, s = ((now - momT0) / 1000) % len;
+  const beat = REDUCED || paused ? b0 + span / 2 : Math.min(b1, b0 + s * mom.bpm / 60);
+  try { w.__wnc.seek(beat); } catch (e) { /* not ready */ }
 }
 
 /* ---- missing + footer ---- */
@@ -316,6 +364,7 @@ function frame(now) {
   const t = (now - t0) / 1000;
   drawStage(paused ? pauseT : t);
   cardViews.forEach(v => drawCard(v, t));
+  driveGame(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

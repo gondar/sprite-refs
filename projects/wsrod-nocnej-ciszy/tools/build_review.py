@@ -18,14 +18,25 @@ PL = {
  "rabbit-idle": ("mruga, ucho lekko drga", "ta sama poza co rabbit.webp"),
  "dog-wake": ("budzi się: otwiera oczy, podnosi łeb, odpycha się przednimi łapami i siada (raz, nie w pętli; rozrzut wysokości i szew to tu sam ruch, nie błąd)", "jednorazowa, 14 komórek: pierwsza to klatka 1 śpiącego psa, trzy ostatnie to klatka 1 siedzącego (lekko niższa, lekko wyższa, w sam raz)"),
  "fox-stand-sing": ("śpiewa na stojąco: zamyka oczy, szeroko otwiera pyszczek, zamyka go w uśmiech, łeb lekko się kołysze, koniec szalika fruwa", "poza stojącego lisa (fox-stand), stopy na tej samej linii"),
+ "fox-stand-bare": ("stoi z pustymi łapami złożonymi przy piersi, oddycha, mruga, koniec szalika i ogon lekko się kołyszą", "poza stojącego lisa bez ukulele (ukulele zostało na pniu)"),
+ "fox-tiptoe-bare": ("skrada się na palcach z łapkami w górze, dwa kroki na pętlę; łapa na ziemi cofa się pod nim, a gra przesuwa go dokładnie o tyle, więc stopa stoi w miejscu", "bez ukulele, każda klatka stopami na linii śniegu"),
+ "fox-stand-sing-bare": ("śpiewa na stojąco: zamyka oczy, otwiera pyszczek, rozkłada łapy i składa je z powrotem", "poza stojącego lisa bez ukulele"),
+ "fox-fright": ("płoszy się: wytrzeszcza oczy, podskakuje do tyłu z sierścią dęba i ogonem jak szczotka, ląduje, uspokaja się", "jednorazowa, 10 komórek: pierwsza i ostatnia to klatka 1 stojącego lisa; dwie komórki przejścia (odbicie i lądowanie) są przenikaniem"),
+ "fox-putdown": ("bierze ukulele z kolan, opuszcza je za gryf i stawia oparte o pień, puszcza, kładzie łapy na kolanach", "jednorazowa, 11 komórek: pierwsza to klatka 1 siedzącego lisa, dwie komórki przenikania (wejście i podniesienie ukulele)"),
+ "uke-on-stump": ("leży (nie rusza się)", "wycięte z ostatniej komórki odkładania: te same piksele, w tym samym miejscu"),
+ "dog-lunge": ("przysiada, odbija się, leci z łapami do przodu, ląduje i siada ze szczeknięciem", "jednorazowa: pierwsza komórka to klatka 1 siedzącego psa, ostatnia to klatka 1 szczekającego, przesunięta o długość skoku; w grze odbity, w stronę lisa"),
+ "gil-idle": ("puszy się, przechyla główkę, ćwierka, mruga", "nowa postać: gil (ta sama technika co kura)"),
+ "gil-fly": ("macha skrzydłami w miejscu; po niebie prowadzi go gra", "tułów na klatce 1 siedzącego gila"),
 }
 for k, (m, p) in PL.items():
+    if k not in man["clips"]: continue   # round 3 dropped the standing strips with the ukulele
     man["clips"][k]["motion"], man["clips"][k]["pose"] = m, p
 missing = {
- "Pozostałe stany": "pies: przechyla głowę, uszy, merdanie, opada, kładzie się, ziewa, śpiewa; lis: stroi, zachwyt, przestrach; kura wygląda z kurnika, kaczka idzie, królik uszy i serce, śpiew całej trójki. Na razie zostają stillki z ruchem z kodu (do „merdania” pasuje animacja siedzącego psa).",
+ "Pozostałe stany": "pies: przechyla głowę, uszy, merdanie, opada, kładzie się, ziewa, śpiewa, obrót do lisa (papierowe odbicie z kodu); lis: stroi, zachwyt; kura wygląda z kurnika, kaczka idzie, królik uszy i serce, śpiew kury, kaczki, królika i gila. Zostają animacje najbliższe z ruchem z kodu.",
+ "Runda 3 – do decyzji": "w kroku lisa raz na pętlę (klatka 8) tylna łapa sama z siebie przesuwa się o ~4 jednostki do przodu – tak jest narysowana; płoszenie i odkładanie mają po dwie komórki przenikania (wyglądają jak rozmycie ruchu). Jeśli przeszkadzają, kolejna generacja.",
 }
 foot = (f"Zrobione narzędziem generate-game-gifs (gpt-image-2.6-flare, GIF przez APIYI, wysoka jakość, zatwierdzony rysunek jako wzór): "
-        f"12 animacji z {sum(1 for j in jobs if j.get('state') == 'ok')} udanych zamówień (27 listopada doszły dwie: budzenie psa z czwartej próby (12 klatek, po przeglądzie złożone w 14 komórek), śpiew lisa z pierwszej), koszt szacunkowy ${cost:.2f}. Obwódka z papieru odtworzona w tej samej szerokości co na stillkach. "
+        f"{len(man['clips'])} animacji z {sum(1 for j in jobs if j.get('state') == 'ok')} udanych zamówień (27 listopada: budzenie psa i śpiew lisa; 28 listopada, runda 3: lis bez ukulele – stoi, skrada się, śpiewa –, odkładanie ukulele (z drugiej próby), płoszenie, skok psa, gil siedzący i w locie; ukulele na pniu wycięte z odkładania), koszt szacunkowy ${cost:.2f}. Obwódka z papieru odtworzona w tej samej szerokości co na stillkach. "
         f"Paski WebP, manifest i wyniki kontroli: <code>fingerpick-warmup/art/wsrod-nocnej-ciszy/anim/</code>. Surowe GIF-y, prompty i dziennik zamówień: "
         f"<code>gondar/sprite-refs</code> → <code>projects/wsrod-nocnej-ciszy/</code>.")
 data = {"clips": man["clips"], "states": man["states"], "missing": missing, "foot": foot}

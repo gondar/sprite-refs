@@ -58,7 +58,7 @@ CLIPS = {
     "fox-tiptoe-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=110, loop=True, ground="each"),
     "fox-stand-sing-bare": dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=150, loop=True, feet_on=True),
     "fox-fright":  dict(static="fox", reg=("clip", "fox-stand-bare", 0), anchor="feet", ms=100, loop=False, feet_on=True,
-                        ground="each", air={2: None, 3: None, 4: None}, inbetween=json.loads(os.environ.get("FRIGHT_IB", "[2]")),
+                        ground="each", air={2: None, 3: None, 4: None}, inbetween=json.loads(os.environ.get("FRIGHT_IB", "[]")), dissolve=[2, 5],
                         ends_exact=[(0, "fox-stand-bare", (0, 0)), (-1, "fox-stand-bare", (0, 0))]),
     "fox-putdown": dict(static="fox", reg=("clip", "fox-sit", 0), anchor="static", ms=150, loop=False, pre_exact=True, dissolve=[1, 3],
                         ends_exact=[(0, "fox-sit", (0, 0))]),
