@@ -19,6 +19,10 @@ for a character with real joints and parts that move far — a wing that flaps, 
 tail — where a warp would smear a large motion.
 
 ## 1. Edits — one change per edit (Nano Banana flash, `gemini-3.1-flash-image`, ≈ $0.0245, 15 s)
+**New characters: `--model gemini-nano-banana-3`** (owner, 2026-12-15; ≈ $0.023 at 1K, same command). It changes one
+thing and leaves the rest alone: on a 3×3 sheet the 8 untouched items moved ≤ 0.7/255 on average. It also takes
+`--background transparent`, but an overlay cut needs the same canvas as the design, so keep the key colour if the
+design has one. The King's numbers below were measured on flash. See `image-generation/references/nano-banana-3.md`.
 Every edit takes the design picture (flat key colour, magenta here) as `--ref` and asks for ONE change:
 ```
 SPRITE_ROOT=$PWD python3 skill/sprite-pipeline/scripts/gen_image.py --model gemini-3.1-flash-image \

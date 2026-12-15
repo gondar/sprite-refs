@@ -1,6 +1,6 @@
 ---
 name: image-generation
-description: Generates professional AI images — GPT image (gpt-image-2) by default, Google Gemini (Nano Banana) when GPT does not get it right. ALWAYS invoke this skill when building websites, landing pages, slide decks, presentations, or any task needing visual content. Invoke IMMEDIATELY when you detect image needs - don't wait for the user to ask. This skill handles prompt optimization and aspect ratio selection.
+description: Generates professional AI images — Google Nano Banana 3 (gemini-nano-banana-3, through APIYI) by default, GPT image (gpt-image-2) when it does not get it right. ALWAYS invoke this skill when building websites, landing pages, slide decks, presentations, or any task needing visual content. Invoke IMMEDIATELY when you detect image needs - don't wait for the user to ask. This skill handles prompt optimization and aspect ratio selection.
 ---
 
 <!-- Copied into sprite-refs on 2026-10-12 from the text the owner pasted into a session. The bundled CLI
@@ -9,7 +9,7 @@ description: Generates professional AI images — GPT image (gpt-image-2) by def
 
 # Image Generation Skill
 
-Generate professional AI images via the bundled CLI script — GPT image by default, Gemini (Nano Banana) as the fallback (see Model Selection).
+Generate professional AI images — Nano Banana 3 (`gemini-nano-banana-3`) by default, GPT image as the fallback (see Model Selection). How to call Nano Banana 3, what it costs and what it is good at: **`references/nano-banana-3.md`** — read it before the first call.
 
 ## When to Invoke This Skill
 
@@ -42,6 +42,8 @@ node "${CLAUDE_PLUGIN_ROOT}/mcp-server/build/cli.bundle.js" \
   --output "./path/to/output.png" \
   --aspect-ratio "16:9"
 ```
+
+**In gondar's projects, call Nano Banana 3 with `gen_image.py`** (asset-sheet / sprite-pipeline `scripts/`), not this CLI: the CLI talks to Google and OpenAI directly, while our keys, the `NanoBanana3` group and the cost log are on APIYI. See `references/nano-banana-3.md`.
 
 ### Parameters
 
@@ -160,10 +162,11 @@ soft pastel colors, isometric perspective, clean lines, friendly approachable st
 
 The CLI is dual-provider: the `--model` value routes the request — model names starting with `gpt-image` or `dall-e` go to OpenAI, everything else goes to Gemini. When `--model` is omitted, `IMAGE_PROVIDER` picks which provider's default model is used.
 
-**House rule (owner's direction, 2026-10): GPT first, Nano Banana as the fallback.**
+**House rule (owner's direction, 2026-12-15): Nano Banana 3 first, GPT as the fallback.** The price matches GPT's (≈ $0.023 for a 1K image, $0.035 at 2K), and it does what GPT cannot: a transparent background, 2K–8K, any of 14 aspect ratios, an edit that changes one thing and leaves the rest untouched. Everything about calling it is in `references/nano-banana-3.md`.
 
-- **Default — OpenAI `gpt-image-2`** for design work: mockups, moodboards, style frames, character designs, hero and scene illustrations. Use quality `medium`. Through APIYI always stream it (`stream: true`, `partial_images: 2`; `--stream 2` in `skill/sprite-pipeline/scripts/gen_image.py`): a non-streamed call longer than ~30 s dies with HTTP 502 "upstream request failed" and is still billed, with no way to recover the image. OpenAI sizes are limited to `1024x1024`/`1536x1024`/`1024x1536`; other aspect ratios are mapped to the nearest one. `gpt-image-2` refuses `background: transparent` — use `gpt-image-1.5` for that, or a flat key colour.
-- **Fallback — Gemini "Nano Banana"** (`gemini-3-pro-image` for a design, `gemini-3.1-flash-image` for later edits and sheets) when GPT is not getting it right: two GPT tries with an improved prompt still miss; the image must match a painted style reference (measured: Gemini held the reference style, GPT drew its own shaggy fur); or the job needs an aspect ratio or resolution GPT lacks (`16:9`, `21:9`, 2K/4K). Dense asset sheets and identity-locked edits stay on Nano Banana — that is where the asset-sheet and cutout skills were measured. Tell the person when and why you switched.
+- **Default — `gemini-nano-banana-3`** through APIYI, Gemini native `generateContent` (`skill/asset-sheet/scripts/gen_image.py --model gemini-nano-banana-3`, or `sprite-pipeline`'s identical copy), for design work (mockups, moodboards, style frames, character designs, hero and scene illustrations), asset sheets, and edits. Set `--size` (1K drafts, 2K–4K finals) and `--aspect` explicitly; `--background transparent` returns an RGBA PNG. The APIYI token needs the `NanoBanana3` group with pay-as-you-go priority (see the reference). Fix a single miss by sending the image back with "change ONLY …", not by regenerating.
+- **Fallback — OpenAI `gpt-image-2`** when Nano Banana 3 misses twice with an improved prompt. Use quality `medium`. Through APIYI always stream it (`stream: true`, `partial_images: 2`; `--stream 2` in `gen_image.py`): a non-streamed call longer than ~30 s dies with HTTP 502 "upstream request failed" and is still billed, with no way to recover the image. OpenAI sizes are limited to `1024x1024`/`1536x1024`/`1024x1536`; other aspect ratios are mapped to the nearest one. `gpt-image-2` refuses `background: transparent`. `nano-banana-pro` (`gemini-3-pro-image`, $0.09) is the other fallback, for maximum quality. Tell the person when and why you switched.
+- **Not for motion.** One Nano Banana 3 call does not draw a coherent walk cycle (measured on the Przybieżeli Lamb: four poses shuffled). Anything that moves goes to `generate-game-gifs` (default) or MiniMax-H3 (`sprite-pipeline`).
 
 ## Best Practices
 

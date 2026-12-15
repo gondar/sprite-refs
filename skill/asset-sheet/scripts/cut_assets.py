@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Cut a sheet of many separate assets into named files + an atlas, and prove the names are right.
 
-usage: cut_assets.py SHEET.png ITEMS.txt OUTDIR --grid RxC [--key auto|magenta|green|border] [--lo 40] [--hi 120]
+usage: cut_assets.py SHEET.png ITEMS.txt OUTDIR --grid RxC [--key auto|alpha|magenta|green|border] [--lo 40] [--hi 120]
                      [--min-area-frac 0.08] [--pad 4] [--max-side 256] [--webp 86]
 
 ITEMS.txt: one asset name per line, in the order they were listed in the prompt (reading order of the grid).
 1. key the background (same key as the animation skill: magenta/green excess with edge-only despill, or the
-   border colour for anything else);
+   border colour for anything else). A sheet that already has transparency (Nano Banana 3 with
+   --background transparent) is used as it is: --key alpha, and auto picks it when the sheet has an alpha channel
+   with fully transparent pixels;
 2. find blobs (dilated a little, so a lantern's handle stays with the lantern) and drop specks smaller than
    --min-area-frac of a grid cell;
 3. assign each blob to the grid cell its centre falls in. Every cell must hold something — an EMPTY cell means
@@ -37,8 +39,12 @@ R, C = map(int, a.grid.lower().split("x"))
 names = [l.strip() for l in open(a.items) if l.strip()][:R * C]
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
-rgb = np.array(Image.open(a.sheet).convert("RGB"))
-rgba, kname = key.key_image(rgb, a.key, a.lo, a.hi)
+src = Image.open(a.sheet)
+alpha_in = src.mode in ("RGBA", "LA") and (np.array(src.convert("RGBA"))[..., 3] == 0).mean() > 0.2
+if a.key == "alpha" or (a.key == "auto" and alpha_in):
+    rgba, kname = np.array(src.convert("RGBA")).astype(np.float64), "alpha"
+else:
+    rgba, kname = key.key_image(np.array(src.convert("RGB")), a.key, a.lo, a.hi)
 H, W = rgba.shape[:2]; cw, ch = W / C, H / R
 lab, n = ndi.label(ndi.binary_dilation(rgba[..., 3] > 60, iterations=max(2, int(min(cw, ch) * 0.02))))
 areas = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
