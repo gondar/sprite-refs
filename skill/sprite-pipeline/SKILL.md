@@ -121,24 +121,28 @@ every gesture's ends against the home frame with the middles as the positive con
 
 ## Other routes and scripts
 
-- **Design** once on GPT by default: `gpt-image-2 --quality medium --stream 2` (≈ $0.06, ~35 s; never without
-  `--stream` — a non-streamed call over 30 s 502s and is still billed), with a style reference cut from the target
-  game. **Fall back to Nano Banana Pro** (`gemini-3-pro-image`, $0.09) when GPT does not get it right: two GPT tries
-  with a fixed prompt still miss, or it must match a painted reference (Gemini matched one better; GPT drew shaggy
-  fur), or the design needs a size GPT lacks (it only does 1024² / 1536 × 1024 / 1024 × 1536). Say when you switch.
-  Every later image on Nano Banana (`gemini-3.1-flash-image`, ≈ $0.025) with that design as identity reference
-  (`scripts/gen_image.py`). Show the design to the person before animating it.
+- **Design** once on Nano Banana 3 by default (owner, 2026-12-15): `gen_image.py --model gemini-nano-banana-3
+  --size 2K --aspect …` (≈ $0.035), with a style reference cut from the target game; `--background transparent`
+  gives the still with alpha, no key colour. Every later still (poses, expressions, first/last frames for H3) on
+  the same model with that design as identity reference: it held the Lamb's head size to ±1 % over 12 poses. How to
+  call it, the token group it needs and what it costs: `image-generation/references/nano-banana-3.md`.
+  **Fall back to `gpt-image-2 --quality medium --stream 2`** (≈ $0.06; never without `--stream` — a non-streamed
+  call over 30 s 502s and is still billed) or Nano Banana Pro (`gemini-3-pro-image`, $0.09) when it misses twice
+  with a fixed prompt. Say when you switch. Show the design to the person before animating it.
+  **Not a motion route:** asked for a 12-frame walk on one sheet, Nano Banana 3 drew ~4 poses shuffled (reviewer:
+  worse than the GIF route, foot lock cannot save it). Its strength is the stills the motion routes start from.
 - **Drawn cycle**: "the SAME character drawn 8 times on a clean 4 × 2 grid, same size, feet on one baseline … no
   text, no numbers, no grid lines", frames numbered with what each does, "frame 8 flows back into frame 1".
   `key.py` → `cut_sheet.py --grid 4x2` → `pack.py --fix-scale`.
 - `key.py` (magenta/green/`--key border`), `video_frames.py` (extract + best loop), `pack.py` (align: `feet` for
   idles/walks, `head` for turns, `fixed` for anything that leaves the ground; ONE `--src-scale` for all strips of a
   character), `onion.py` (idle IoU > 0.9), `compare_gif.py`, `build_viewer.py` (review page). Judge at game size.
-- GPT image models: the default for the design (above), always with `--stream 2` — a non-streamed `gpt-image-2`
-  over 30 s dies with 502 and is billed. `gpt-image-2` refuses `--background transparent` (`gpt-image-1.5` takes it).
+- GPT image models: the fallback for the design (above), always with `--stream 2` — a non-streamed `gpt-image-2`
+  over 30 s dies with 502 and is billed. `gpt-image-2` refuses `--background transparent` (`gpt-image-1.5` takes it;
+  Nano Banana 3 does it natively).
 
 ## Prices and timings (2026-10)
 
-Nano Banana ≈ $0.025 (15 s) · Pro $0.09 (25 s) · H3 4 s $0.12 (text 1.5 min; reference + video 3–7 min; reference
+Nano Banana 3 ≈ $0.023 at 1K / $0.035 at 2K / $0.076 at 4K (token-billed, 2026-12) · Nano Banana ≈ $0.025 (15 s) · Pro $0.09 (25 s) · H3 4 s $0.12 (text 1.5 min; reference + video 3–7 min; reference
 only up to 25 min). Check `https://api.apiyi.com/api/pricing` — they move. Hosts that must be reachable:
 `api.apiyi.com`, `cdn.jsdelivr.net`, H3's output storage `*.myqcloud.com`.

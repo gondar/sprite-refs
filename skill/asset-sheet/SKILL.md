@@ -1,6 +1,6 @@
 ---
 name: asset-sheet
-description: Generate many static game assets at once — props, icons, items, collectibles, UI pictures — as ONE image with up to ~100 objects on a flat key colour, then cut it into named transparent files plus an atlas, with checks that every name matches its picture. Uses Nano Banana (Gemini image) through APIYI at about $0.00025–0.0015 per asset. Use this whenever someone needs a set of icons, props, stickers, item pictures, collectibles or sprites that do not move, "a bunch of assets", "art for all these items", or a replacement for emoji in a game — and before generating assets one image at a time. For characters that must MOVE (idle, walk, run, jump), use the `sprite-pipeline` skill instead.
+description: Generate many static game assets at once — props, icons, items, collectibles, UI pictures — as ONE image with up to ~100 objects on a flat key colour, then cut it into named transparent files plus an atlas, with checks that every name matches its picture. Uses Nano Banana 3 (gemini-nano-banana-3) through APIYI — optionally with a transparent background instead of a key colour, and with one-asset fixes by edit — at about $0.0005–0.004 per asset. Use this whenever someone needs a set of icons, props, stickers, item pictures, collectibles or sprites that do not move, "a bunch of assets", "art for all these items", or a replacement for emoji in a game — and before generating assets one image at a time. For characters that must MOVE (idle, walk, run, jump), use the `sprite-pipeline` skill instead.
 ---
 
 # Asset sheet — many static assets from one image
@@ -8,6 +8,22 @@ description: Generate many static game assets at once — props, icons, items, c
 The image-generation recipe (style · subject · composition · context), pushed to its limit: list every asset you
 need, ask for all of them on ONE sheet in a grid, then cut, name and verify automatically. Measured on
 2026-10-12/13 with a cosy campfire prop set (fox scout game) through APIYI.
+
+## Nano Banana 3 — the default model (owner, 2026-12-15)
+
+Use `gemini-nano-banana-3` (how to call it, the token group it needs, prices: `references/nano-banana-3.md`).
+What it adds to this recipe, measured 2026-12-14:
+- **`--background transparent`** returns an RGBA PNG: no key colour, so pink, purple, glow and steam are allowed
+  again. `cut_assets.py` cuts it with `--key alpha` (`auto` picks it). A 3×3 sheet at 2K came back with 80 % of
+  the pixels fully transparent and 1.2 % soft edge. Write "Background: transparent." in place of the magenta line.
+- **Fix one asset by edit, not by a new sheet.** Send the sheet back as `--ref` with "Replace ONLY the <item>
+  (<row, column>) with <new item> in the same style, same size and same position. Keep every other item exactly
+  as it is. Keep the transparent background." Measured: the target changed in place, the other 8 cells moved
+  ≤ 0.7/255 on average. An edit costs the same as a new sheet (≈ $0.035 at 2K) but keeps everything else.
+- **Cost:** 1K ≈ $0.023, 2K ≈ $0.035–0.04, 4K ≈ $0.076 a sheet (tokens incl. thinking, 0.6x group); dense
+  sheets think more. `gen_image.py` logs the real figure.
+- The counts table below was measured on `gemini-3.1-flash-image`; Nano Banana 3 is measured on 9 per sheet so far.
+  Run a 64 before trusting it with 100 — and open `check.png` as always.
 
 **Static only.** Anything that animates belongs to `sprite-pipeline` (it has the video route, loops, pivots).
 A single hero image or background is ordinary image generation, not this.
@@ -58,8 +74,7 @@ Why each line is there:
   sheet must be one key colour — split a mixed set into two sheets).
 - **A style reference image helps match an existing game** (pass it with `--ref`, as in sprite-pipeline);
   without one the model's house style is a clean cartoon icon look. A NEW look (mockup, style frame) is designed
-  on GPT first (`gpt-image-2 --stream 2`, Nano Banana if GPT misses — see sprite-pipeline "Design"); the dense
-  sheet itself stays on Nano Banana, which is what the counts and the cutter here were measured on.
+  on Nano Banana 3 first (GPT if it misses twice — see sprite-pipeline "Design"), then passed as `--ref` here.
 
 ## Generate, cut, verify
 
@@ -67,12 +82,12 @@ From a clone of `gondar/sprite-refs` (the job log lives there):
 
 ```bash
 S=.claude/skills/asset-sheet/scripts   # or skill/asset-sheet/scripts inside sprite-refs
-python3 $S/gen_image.py --model gemini-3.1-flash-image --prompt-file prompts/props-64.txt \
-        --aspect 1:1 --out refs/assets/props-64.png --tag props-64            # logged, ~15 s, ~$0.025
+python3 $S/gen_image.py --model gemini-nano-banana-3 --size 2K --background transparent \
+        --prompt-file prompts/props-64.txt --aspect 1:1 --out refs/assets/props-64.png --tag props-64   # logged, ~$0.04
 python3 $S/cut_assets.py refs/assets/props-64.png prompts/props-items.txt sheets/assets/props --grid 8x8
 ```
 
-`cut_assets.py` keys the sheet (edge-only despill), finds each object, assigns it to the grid cell its centre
+`cut_assets.py` keys the sheet (edge-only despill; a transparent sheet is used as it is), finds each object, assigns it to the grid cell its centre
 falls in and names it from the item list. It writes `<name>.webp` per asset (tight crop, longest side ≤ 256 px),
 `atlas.png` + `atlas.json` (`{name: {x, y, w, h}}`) and `check.png` (every cut on a checkerboard with its name).
 
@@ -89,8 +104,8 @@ It refuses to let a misnamed set through quietly:
 
 ## Before any paid call
 
-- Tell the person the batch cost first. Nano Banana at 1K ≈ $0.025 a sheet (billed by tokens; 2K/4K cost more —
-  check the APIYI log). Nano Banana Pro is $0.09 and was not needed for props.
+- Tell the person the batch cost first. Nano Banana 3 ≈ $0.023 a sheet at 1K, $0.035–0.04 at 2K, $0.076 at 4K
+  (`gemini-3.1-flash-image` ≈ $0.025 at 1K). Nano Banana Pro is $0.09 and was not needed for props.
 - A call slower than ~30 s can come back HTTP 502 "upstream request failed" through the gateway and still be
   billed (seen on gpt-image and on a 2K Gemini sheet). Keep dense sheets at 1K; never auto-retry a 502 without
   checking the APIYI log first.
@@ -100,6 +115,7 @@ It refuses to let a misnamed set through quietly:
   through. When the first thought is itself later than 30 s it still 502s; the same call on
   `APIYI_HOST=https://b.apiyi.com` went through twice when api.apiyi.com had cut it four times. `thinkingLevel: low`
   did not help.
+- Nano Banana 3 calls at 2K and 4K (3×3 and 4×3 sheets, 2026-12-14) went through without `--stream`.
 - `gen_image.py` logs a `submitting` line before the call and the result after, in `jobs/jobs.jsonl`.
 
 ## Into the game
@@ -110,6 +126,7 @@ the cut files go into the game repo. Fail open: a missing file should fall back 
 
 ## Open questions
 
+- Does Nano Banana 3 hold order at 64 and 100, transparent at 2K? Not yet measured.
 - Does Nano Banana Pro hold order past 100? Not tried.
 - 2K at 100+ items — worth it if the call finishes under ~30 s; not yet measured.
 - Mixed scales (a tent next to an acorn) are drawn at the same cell size; if real relative size matters, say it
