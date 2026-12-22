@@ -1,10 +1,10 @@
 # 15 · Sushi po polsku: tytuł, opis, miniatura
 
 ## Tytuł
-**Polskie sushi z kaszy, kiełbasy i kapusty**
+**Polskie sushi za 340 zł od osoby**
 
 ## Opis
-Polska przyszłości. Omakase po polsku: kasza gryczana zamiast ryżu, kiełbasa wędzona 48 godzin, kapusta włoska zamiast nori. 340 zł od osoby.
+Polska przyszłości. Japońska precyzja, polska tradycja. Kasza gryczana, kiełbasa wędzona przez 48 godzin i kapusta włoska. Nowa definicja luksusu.
 
 OSOBLIWOŚĆ — film science fiction o przyszłości, która wydaje się niepokojąco znajoma.
 
@@ -12,7 +12,10 @@ Premiera 30 grudnia.
 
 Fikcyjny materiał filmowy stworzony z pomocą AI.
 
-#PolskaPrzyszłości #ScienceFiction #Osobliwość
+#PolskaPrzyszłości #ScienceFiction #Osobliwość #PolskieSushi
+
+## Pierwszy komentarz
+A co zamiast wasabi? Chrzan czy musztarda?
 
 ## Miniatura
 Rolki z kaszy w kapuście i nigiri z kiełbasą na łupku. Napis „TO NIE JEST / SUSHI.”, jak hak w pierwszej sekundzie.
