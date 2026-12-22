@@ -1,27 +1,21 @@
 # 03b · Start rakiety: tytuł, opis, miniatura
 
-## Tytuł (polecany)
-**Pierwsza polska serwerownia leci na orbitę 🚀 #shorts**
-
-Warianty do testu:
-1. Polska serwerownia leci w kosmos. Na żywo. #shorts
-2. 3… 2… 1… i polska serwerownia na orbicie #shorts
+## Tytuł
+**Polska wysyła serwerownię w kosmos**
 
 ## Opis
-Transmisja na żywo z placu startowego. Trzy… dwa… jeden… i pierwsza polska serwerownia leci na orbitę. Za siatką cała okolica z telefonami. Nikt nie wierzył, że wystartuje.
+Polska przyszłości. Sztuczna inteligencja potrzebuje coraz więcej mocy obliczeniowej. Czas wynieść serwery w kosmos.
 
-Proszę państwa… nadal leci.
+OSOBLIWOŚĆ — film science fiction o przyszłości, która wydaje się niepokojąco znajoma.
 
-Świat filmu OSOBLIWOŚĆ. Premiera 30.12.
+Premiera 30 grudnia.
 
-Materiał fabularny, wygenerowany z pomocą AI. Wydarzenia, osoby i marki są fikcyjne.
+Fikcyjny materiał filmowy stworzony z pomocą AI.
 
-#shorts #kosmos #rakieta #polska #ai #scifi #osobliwosc
+#PolskaPrzyszłości #ScienceFiction #Osobliwość
 
 ## Miniatura
-- **A · chłopiec przy siatce (polecana):** twarz dziecka z otwartymi ustami, łuna w oczach. Napis „POLSKA SERWEROWNIA / LECI W KOSMOS”. Emocja czyta się w małym podglądzie najlepiej.
-- **B · rakieta i lód:** sam start, ogień i odpadający lód. Napis „PIERWSZA POLSKA SERWEROWNIA NA ORBICIE”.
-- **C · tłum z telefonami:** napis „3… 2… 1… I POLSKA LECI NA ORBITĘ”.
+Chłopiec przy siatce, łuna w oczach. Napis „POLSKA / SERWEROWNIA / LECI W KOSMOS”.
 
 Uwagi:
 - W YouTube Shorts miniaturę wybiera się z klatki filmu albo wgrywa (aplikacja mobilna). Napis trzymam w górnej części, nad dolnym paskiem z opisem.
