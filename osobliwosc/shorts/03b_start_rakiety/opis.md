@@ -14,6 +14,12 @@ Fikcyjny materiał filmowy stworzony z pomocą AI.
 
 #PolskaPrzyszłości #ScienceFiction #Osobliwość
 
+## Pierwszy komentarz
+Jaką technologię Polska jako pierwsza powinna wysłać w kosmos?
+
+## Pierwszy komentarz (wersja z humorem)
+Ciekawe, czy na orbicie też trzeba płacić ZUS.
+
 ## Miniatura
 Chłopiec przy siatce, łuna w oczach. Napis „POLSKA / SERWEROWNIA / LECI W KOSMOS”.
 
