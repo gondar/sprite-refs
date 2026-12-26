@@ -1,7 +1,7 @@
 # 15 · Sushi po polsku: tytuł, opis, miniatura
 
 ## Tytuł
-**Tak wygląda sushi w Polsce w 2087 roku**
+**Tak wygląda sushi w Polsce w 2035 roku**
 
 Poprzedni tytuł (generyczny, 26.12 do zmiany w YouTube Studio): Polskie sushi za 340 zł od osoby
 
