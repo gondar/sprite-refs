@@ -1,7 +1,9 @@
 # 15 · Sushi po polsku: tytuł, opis, miniatura
 
 ## Tytuł
-**Polskie sushi za 340 zł od osoby**
+**Tak wygląda sushi w Polsce w 2087 roku**
+
+Poprzedni tytuł (generyczny, 26.12 do zmiany w YouTube Studio): Polskie sushi za 340 zł od osoby
 
 ## Opis
 Polska przyszłości. Japońska precyzja, polska tradycja. Kasza gryczana, kiełbasa wędzona przez 48 godzin i kapusta włoska. Nowa definicja luksusu.

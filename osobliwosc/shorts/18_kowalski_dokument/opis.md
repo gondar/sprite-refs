@@ -1,7 +1,9 @@
 # 18 · Ilon Kowalski: tytuł, opis, miniatura
 
 ## Tytuł
-**Najbogatszy góral w Polsce**
+**Ostatni góral, którego nie zastąpiła AI**
+
+Poprzedni tytuł (generyczny, 26.12 do zmiany w YouTube Studio): Najbogatszy góral w Polsce
 
 ## Opis
 Nie wszystkie rewolucje technologiczne zaczynają się w Kalifornii.

@@ -1,7 +1,9 @@
 # 21 · Neuralink za darmo: tytuł, opis, miniatura
 
 ## Tytuł
-**Nie stać cię na święty spokój**
+**Sen bez reklam? Dopłać 49,99 zł**
+
+Poprzedni tytuł (generyczny, 26.12 do zmiany w YouTube Studio): Nie stać cię na święty spokój
 
 ## Opis
 Technologia miała dać nam więcej wolności.

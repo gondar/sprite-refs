@@ -1,7 +1,9 @@
 # 03b · Start rakiety: tytuł, opis, miniatura
 
 ## Tytuł
-**Polska wysyła serwerownię w kosmos**
+**W Polsce zabrakło miejsca. Także na serwery.**
+
+Poprzedni tytuł (generyczny, 26.12 do zmiany w YouTube Studio): Polska wysyła serwerownię w kosmos
 
 ## Opis
 Polska przyszłości. Sztuczna inteligencja potrzebuje coraz więcej mocy obliczeniowej. Czas wynieść serwery w kosmos.
